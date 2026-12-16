@@ -1,8 +1,135 @@
-# GemHunter – TradingView Trend Detection Tool (Free)
 
-**GemHunter** is a free Pine Script **v6** indicator for TradingView that classifies the market into **bullish**, **bearish**, and **neutral** regimes. It combines **EMA alignment**, **MACD momentum**, and **RSI strength**, adds an optional **ADX/DMI trend-strength filter**, and confirms everything against a **higher timeframe** — so you spend less time staring at chop and more time on charts that are actually trending.
+# TradingView Trend Detection Tools – STS & GemHunter
+
+This repository contains independent TradingView Pine Script v6 indicators for trend detection, scalping, momentum analysis, and market session monitoring.
+
+**The primary and recommended indicator in this repository is Scalping Trend & Sessions (STS).**
+
+STS is the newer, more comprehensive standalone solution, combining ATR-based trading signals, Kaufman Efficiency Ratio (KER) trend detection, and global trading session visualization into a single indicator.
+
+GemHunter is an earlier-generation trend detection tool that remains available in this repository for users who want its EMA, MACD, RSI, ADX, and higher-timeframe analysis.
+
+---
+
+# Recommended Indicator: Scalping Trend & Sessions (STS)
+
+<badge color="success">Primary indicator</badge>
+
+**Scalping Trend & Sessions (STS)** is an independent, standalone TradingView Pine Script v6 indicator designed for short-term trading, scalping, trend identification, and global market session monitoring.
+
+STS combines dual ATR-based Buy/Sell signals, Kaufman Efficiency Ratio (KER) trend detection, and timezone-aware trading session markers in one script.
+
+Unlike the older GemHunter setup, STS integrates its main trend, signal, and session-monitoring functionality into a single indicator. It does not require separate companion scripts.
+
+## Why STS Is the Recommended Solution
+
+STS brings together several complementary tools:
+
+- **Dual ATR Buy/Sell Signals** – Initial signals using ATR 0.8 and confirmed signals using ATR 1.6.
+- **KER Trend Detection** – Dual-lookback Kaufman Efficiency Ratio for directional trend identification.
+- **Trend Background** – Green bullish and red bearish market conditions.
+- **Live Trend Status** – Compact trend status table.
+- **Trading Sessions** – Asian, London, New York FX, and US stock market opening and closing markers.
+- **Automatic DST Handling** – Timezone-aware calculations that automatically account for daylight saving time.
+- **Current Market Table** – Displays the currently active trading session.
+- **Session Event Labels** – Clearly positioned labels for market openings and closings.
+- **Standalone Architecture** – All STS functionality is contained in one Pine Script v6 indicator.
+
+## ATR Signal System
+
+STS uses two ATR-based trend calculations to distinguish initial directional changes from stronger, confirmed directional signals.
+
+| Signal | ATR Multiplier | Description |
+|---|---:|---|
+| Initial BUY | 0.8 | Initial bullish direction change |
+| Confirmed BUY | 1.6 | Confirmed bullish direction change |
+| Initial SELL | 0.8 | Initial bearish direction change |
+| Confirmed SELL | 1.6 | Confirmed bearish direction change |
+
+The two ATR calculations provide different sensitivity levels, allowing traders to monitor early directional changes alongside more conservative confirmation signals.
+
+### Original ATR Indicator Attribution
+
+The original ATR-based Super Buy & Sell Trend implementation is based on the work of **Triex**.
+
+Original source:
+
+[Triex – Super Buy & Sell Trend TradingView Indicator](https://github.com/Triex/TriexDev-SuperBuySellTrend-TradingView-Trend-Indicator/tree/master)
+
+**Credit and development attribution:**
+
+- **Triex:** Original ATR-based Super Buy & Sell Trend implementation.
+- **Finland93:** STS development, integration, and additional functionality, including the KER trend detection system, dual-lookback trend logic, trading session monitoring, timezone-aware session calculations, session event labels, and additional tables and visualizations.
+
+STS builds on the original ATR-based signal concept with additional independently developed functionality.
+
+## KER Trend Detection
+
+STS includes a dual-lookback Kaufman Efficiency Ratio (KER) trend detection system.
+
+The system evaluates directional price movement against overall price movement to distinguish more efficient directional trends from choppy market conditions.
+
+Features include:
+
+- Main KER lookback.
+- Faster KER lookback for reversal detection.
+- Configurable trend-entry threshold.
+- Configurable trend-reversal threshold.
+- Persistent bullish and bearish trend states.
+- Optional green/red trend background.
+- Live trend status table.
+
+The dual-lookback approach combines broader directional movement with faster reversal detection.
+
+## Global Trading Sessions
+
+STS includes timezone-aware trading session monitoring.
+
+Supported sessions:
+
+- **Asia:** Tokyo market session.
+- **London:** London market session.
+- **New York FX:** New York foreign exchange session.
+- **US Stock Market:** Regular US stock market session.
+
+Each session can independently display opening and closing markers.
+
+Additional functionality:
+
+- Automatic daylight saving time handling through timezone-aware calculations.
+- Customizable session colors.
+- Configurable vertical event lines.
+- Session opening and closing labels.
+- Adjustable label positioning.
+- Live current-market status table.
+- London and New York overlap detection.
+
+## Quick Start – STS
+
+1. Open [TradingView](https://www.tradingview.com/).
+2. Open the Pine Editor.
+3. Open the [STS source code](https://github.com/Finland93/GemHunter/blob/main/sts.pine).
+4. Copy the complete script into Pine Editor.
+5. Click **Add to Chart**.
+6. Save the indicator to your TradingView account for reuse.
+
+**Recommended:** Start with the default settings and adjust ATR and KER parameters according to the instrument and timeframe being analyzed.
+
+## Source Code – STS
+
+[**Scalping Trend & Sessions (sts.pine)**](https://github.com/Finland93/GemHunter/blob/main/sts.pine)
+
+STS is an independent standalone indicator. It does not require GemHunter or MACD Integration.
+
+---
+
+# Legacy Indicator: GemHunter v4
+
+**GemHunter** is an earlier-generation free Pine Script **v6** indicator for TradingView that classifies the market into **bullish**, **bearish**, and **neutral** regimes. It combines **EMA alignment**, **MACD momentum**, and **RSI strength**, adds an optional **ADX/DMI trend-strength filter**, and confirms everything against a **higher timeframe** — so you spend less time staring at chop and more time on charts that are actually trending.
 
 It ships with a companion oscillator, **MACD Integration (“MACD+”)**, for momentum, multi-timeframe confirmation, and divergence.
+
+> **Legacy status:** GemHunter remains available as an alternative and its original functionality and documentation are retained below. However, STS is the recommended primary indicator in this repository because it combines its main functionality into one standalone script.
 
 > Educational tool, not financial advice. It gives you **trend context and alerts** — not guaranteed entries. Always confirm with price action and your own risk management.
 
@@ -66,7 +193,7 @@ It ships with a companion oscillator, **MACD Integration (“MACD+”)**, for mo
 - **Max Levels Kept** — once this many zones exist, the oldest un-retested one is dropped (default 8).
 - **Zone Half-Width (×ATR)** — zone thickness as a multiple of ATR (default 0.25).
 - **Merge Distance (×ATR)** — a new pivot this close to an existing zone reinforces it (touch count +1) instead of drawing a duplicate (default 0.5).
-- **Extend Right / Show Touch Count** — project zones forward and label each with how many times it's been tested.
+- **Extend Right / Show Touch Count** — project zones forward and label each with how many times they’ve been tested.
 
 ### Style
 - Background tint, tables, EMAs, and optional MACD zero-line dots can each be toggled.
@@ -77,7 +204,7 @@ It ships with a companion oscillator, **MACD Integration (“MACD+”)**, for mo
 
 **1. Background colour — the headline bias.** Green favours longs, red favours shorts/hedges, gray means no clear edge.
 
-**2. Flip markers — the moment it changed.** A green ▲ *Bull* prints when the regime turns up; a red ▼ *Bear* when it turns down. These are the events worth reacting to.
+**2. Flip markers — the moment it changed.** A green ▲ *Bull* prints when the regime turns up; a red ▼ *Bear* when the regime turns down. These are the events worth reacting to.
 
 **3. Tables.**
 - **Top-right** — `HTF:` (higher-timeframe status), `LTF:` (chart status after gating), and `ADX:` (live trend strength; green once it clears the threshold, orange below). *Note: these rows are **timeframes**, not buy/sell labels.*
@@ -143,53 +270,11 @@ GemHunter already uses MACD internally; **MACD+** is a separate, deeper momentum
 
 ---
 
-# Scalping Trend & Sessions (STS)
-
-**Scalping Trend & Sessions (STS)** is an independent, standalone TradingView Pine Script v6 indicator designed for short-term trading, scalping, trend identification, and global market session monitoring.
-
-STS combines dual ATR-based Buy/Sell signals, Kaufman Efficiency Ratio (KER) trend detection, and timezone-aware trading session markers.
-
-### Features
-
-- **Dual ATR Buy/Sell Signals** — Initial signals using ATR 0.8 and confirmed signals using ATR 1.6.
-- **KER Trend Detection** — Dual-lookback Kaufman Efficiency Ratio for directional trend identification.
-- **Trend Background** — Green bullish and red bearish market conditions.
-- **Live Trend Status** — Compact trend status table.
-- **Trading Sessions** — Asian, London, New York FX, and US stock market opening and closing markers.
-- **Automatic DST Handling** — Timezone-aware calculations that automatically account for daylight saving time.
-- **Current Market Table** — Displays the currently active trading session.
-- **Session Event Labels** — Clearly positioned labels for market openings and closings.
-
-### Quick Start
-
-1. Open [TradingView](https://www.tradingview.com/).
-2. Open the Pine Editor.
-3. Open the [STS source code](https://github.com/Finland93/GemHunter/blob/main/sts.pine).
-4. Copy the script into Pine Editor.
-5. Click **Add to Chart**.
-
-### Original ATR Indicator Attribution
-
-The original ATR-based Super Buy & Sell Trend implementation is based on the work of **Triex**.
-
-Original source:
-[Triex – Super Buy & Sell Trend TradingView Indicator](https://github.com/Triex/TriexDev-SuperBuySellTrend-TradingView-Trend-Indicator/tree/master)
-
-STS builds on this original ATR-based signal concept with additional KER trend detection, market session visualization, and other functionality.
-
-### Source Code
-
-[**Scalping Trend & Sessions (sts.pine)**](https://github.com/Finland93/GemHunter/blob/main/sts.pine)
-
-STS is an independent standalone indicator and does not require GemHunter or MACD Integration.
-
----
-
 ## Educational References
 
 - [MACD – Investopedia](https://www.investopedia.com/terms/m/macd.asp)
-- [RSI – Investopedia](https://www.investopedia.com/terms/r/rsi.asp)
-- [EMA – Investopedia](https://www.investopedia.com/terms/e/ema.asp)
+- [RSI – Investopedia](https://www.investopedia.com/terms/rsi.asp)
+- [EMA – Investopedia](https://www.investopedia.com/terms/ema.asp)
 - [ADX / DMI – Investopedia](https://www.investopedia.com/terms/a/adx.asp)
 - [Support & Resistance](https://www.investopedia.com/terms/s/support.asp)
 - [Divergence Trading](https://www.investopedia.com/terms/d/divergence.asp)
@@ -207,3 +292,4 @@ STS is an independent standalone indicator and does not require GemHunter or MAC
 ### Bottom Line
 
 GemHunter gives you **clarity and context**: a colour-coded regime, flip markers, trend-duration stats, and alerts you can run across a watchlist. Use it for bias, confirm with price action, and layer in **MACD+** for momentum and divergence.
+
