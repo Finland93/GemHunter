@@ -32,7 +32,6 @@ body.fullscreen-mode main{height:100vh}
 </div>
 </header>
 <main>
-
 <section class="chart">
 <div class="chart-title"><span>XAUUSD · 1 MIN</span><span>SCALPING</span></div>
 <div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
@@ -40,7 +39,6 @@ body.fullscreen-mode main{height:100vh}
 {"autosize":true,"symbol":"OANDA:XAUUSD","interval":"1","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
 </script></div></div>
 </section>
-
 <section class="chart">
 <div class="chart-title"><span>XAUUSD · 5 MIN</span><span>ENTRY TIMING</span></div>
 <div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
@@ -48,7 +46,6 @@ body.fullscreen-mode main{height:100vh}
 {"autosize":true,"symbol":"OANDA:XAUUSD","interval":"5","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
 </script></div></div>
 </section>
-
 <section class="chart">
 <div class="chart-title"><span>XAUUSD · 30 MIN</span><span>TREND ANALYSIS</span></div>
 <div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
@@ -56,7 +53,6 @@ body.fullscreen-mode main{height:100vh}
 {"autosize":true,"symbol":"OANDA:XAUUSD","interval":"30","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
 </script></div></div>
 </section>
-
 <section class="chart">
 <div class="chart-title"><span>XAUUSD · 1 HOUR</span><span>MARKET DIRECTION</span></div>
 <div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
@@ -64,19 +60,13 @@ body.fullscreen-mode main{height:100vh}
 {"autosize":true,"symbol":"OANDA:XAUUSD","interval":"60","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
 </script></div></div>
 </section>
-
 </main>
 <script>
-const button=document.getElementById("fullscreen");
-button.addEventListener("click",async()=>{
-try{
-if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
-else await document.exitFullscreen();
-}catch(e){alert("Fullscreen is not available in this browser.");}
+document.getElementById("fullscreen").addEventListener("click",async()=>{
+try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
+catch(e){alert("Fullscreen is unavailable.");}
 });
-document.addEventListener("fullscreenchange",()=>{
-document.body.classList.toggle("fullscreen-mode",!!document.fullscreenElement);
-});
+document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen-mode",!!document.fullscreenElement));
 </script>
 </body>
 </html>
