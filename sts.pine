@@ -209,33 +209,16 @@ ts2LineWidth = input.int(1, "Line Width", minval=1, maxval=4, group="TRADING SES
 ts2TextOffset = input.float(6.0, "Text Distance Below Candle (ATR)", minval=0.1, step=0.1, group="TRADING SESSIONS")
 ts2ATRLength = input.int(14, "Text Distance ATR Length", minval=1, maxval=200, group="TRADING SESSIONS")
 
-// =====================================================
-// MARKET HOLIDAYS
-// Enter dates as YYYYMMDD, separated by commas
-// =====================================================
-
 ts2JapanHolidays = input.string("", "Japan Holidays", group="MARKET HOLIDAYS")
 ts2UKHolidays = input.string("", "UK Holidays", group="MARKET HOLIDAYS")
 ts2USHolidays = input.string("", "US Holidays", group="MARKET HOLIDAYS")
 
-// =====================================================
-// ATR
-// =====================================================
-
 ts2ATR = ta.atr(ts2ATRLength)
-
-// =====================================================
-// SESSION STATES
-// =====================================================
 
 ts2Asia = not na(time(timeframe.period, "0900-1800:23456", "Asia/Tokyo"))
 ts2London = not na(time(timeframe.period, "0800-1700:23456", "Europe/London"))
 ts2NY = not na(time(timeframe.period, "0800-1700:23456", "America/New_York"))
 ts2Stock = not na(time(timeframe.period, "0930-1600:23456", "America/New_York"))
-
-// =====================================================
-// HISTORICAL EVENTS
-// =====================================================
 
 ts2AsiaOpen = ts2Asia and not ts2Asia[1]
 ts2AsiaClose = not ts2Asia and ts2Asia[1]
@@ -248,10 +231,6 @@ ts2NYClose = not ts2NY and ts2NY[1]
 
 ts2StockOpen = ts2Stock and not ts2Stock[1]
 ts2StockClose = not ts2Stock and ts2Stock[1]
-
-// =====================================================
-// HISTORICAL DRAWING - ORIGINAL METHOD
-// =====================================================
 
 ts2DrawEvent(_event, _txt, _clr) =>
     if _event
@@ -278,8 +257,6 @@ ts2DrawEvent(_event, _txt, _clr) =>
              size=size.small,
              textalign=text.align_left)
 
-// DRAW HISTORICAL EVENTS
-
 if ts2ShowAsia
     ts2DrawEvent(ts2AsiaOpen, "ASIAN MARKET OPEN", ts2AsiaColor)
     ts2DrawEvent(ts2AsiaClose, "ASIAN MARKET CLOSED", ts2AsiaColor)
@@ -295,10 +272,6 @@ if ts2ShowNY
 if ts2ShowStock
     ts2DrawEvent(ts2StockOpen, "US STOCK MARKET OPEN", ts2StockColor)
     ts2DrawEvent(ts2StockClose, "US STOCK MARKET CLOSED", ts2StockColor)
-
-// =====================================================
-// HOLIDAY CHECK
-// =====================================================
 
 ts2IsHoliday(_date, _holidays) =>
     string[] dates = str.split(_holidays, ",")
@@ -318,10 +291,6 @@ ts2IsTradingDay(_time, _timezone, _holidays) =>
     dow >= dayofweek.monday and
      dow <= dayofweek.friday and
      not ts2IsHoliday(dateString, _holidays)
-
-// =====================================================
-// NEXT VALID SESSION EVENT
-// =====================================================
 
 ts2NextEvent(_hour, _minute, _timezone, _holidays) =>
     int y = year(timenow, _timezone)
@@ -348,16 +317,8 @@ ts2NextEvent(_hour, _minute, _timezone, _holidays) =>
 
     candidate
 
-// =====================================================
-// FUTURE EVENT OBJECTS
-// =====================================================
-
 var line[] ts2FutureLines = array.new_line()
 var label[] ts2FutureLabels = array.new_label()
-
-// =====================================================
-// FUTURE EVENT DRAWING
-// =====================================================
 
 ts2DrawFuture(_time, _txt, _clr) =>
     line ln = line.new(
@@ -386,11 +347,6 @@ ts2DrawFuture(_time, _txt, _clr) =>
     array.push(ts2FutureLines, ln)
     array.push(ts2FutureLabels, lb)
 
-// =====================================================
-// UPDATE FUTURE EVENTS
-// HISTORICAL EVENTS ARE NEVER DELETED
-// =====================================================
-
 if barstate.islast
     if array.size(ts2FutureLines) > 0
         for i = 0 to array.size(ts2FutureLines) - 1
@@ -418,10 +374,6 @@ if barstate.islast
     if ts2ShowStock
         ts2DrawFuture(ts2NextEvent(9, 30, "America/New_York", ts2USHolidays), "US STOCK MARKET OPEN", ts2StockColor)
         ts2DrawFuture(ts2NextEvent(16, 0, "America/New_York", ts2USHolidays), "US STOCK MARKET CLOSED", ts2StockColor)
-
-// =====================================================
-// CURRENT MARKET TABLE
-// =====================================================
 
 string ts2Market = "CLOSED"
 color ts2MarketColor = color.gray
