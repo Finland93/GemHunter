@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XRP Trading Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d16;color:#fff;font-family:Arial;height:100vh;overflow:hidden}
+header{height:42px;background:#101827;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #263449}
+.logo{color:#c0c9d6;font-weight:bold;letter-spacing:1.5px}
+button{background:#24334a;color:white;border:1px solid #40516b;padding:7px 13px;border-radius:4px;cursor:pointer}
+main{height:calc(100vh - 42px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px}
+.panel{min-width:0;min-height:0;background:#101827;border:1px solid #25334a;border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
+.heading{height:27px;flex-shrink:0;background:#111d2d;color:#c0c9d6;padding:7px 10px;font-size:11px;font-weight:bold;display:flex;justify-content:space-between}
+.heading span:last-child{color:#8c9bb1;font-weight:normal}
+.chart{flex:1;min-height:0}
+body.fullscreen header{display:none}body.fullscreen main{height:100vh}
+@media(max-width:700px){body{height:auto;overflow:auto}main{height:auto;grid-template-columns:1fr;grid-template-rows:repeat(4,350px)}}
+</style>
+</head>
+<body>
+<header><div class="logo">AG XRP TRADING DESK</div><button id="fs">⛶ FULLSCREEN</button></header>
+<main id="dashboard"></main>
+<script>
+const SYMBOL="BINANCE:XRPUSDT";
+const FRAMES=[["1","1 MIN","SCALPING"],["5","5 MIN","ENTRY TIMING"],["30","30 MIN","TREND ANALYSIS"],["60","1 HOUR","MARKET DIRECTION"]];
+const root=document.getElementById("dashboard");
+FRAMES.forEach(([tf,label,desc],i)=>{
+const p=document.createElement("section");p.className="panel";
+p.innerHTML=`<div class="heading"><span>XRP · ${label}</span><span>${desc}</span></div><div class="chart" id="chart${i}"></div>`;
+root.appendChild(p);
+const s=document.createElement("script");
+s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";s.async=true;
+s.innerHTML=JSON.stringify({autosize:true,symbol:SYMBOL,interval:tf,timezone:"Etc/UTC",theme:"dark",style:"1",locale:"en",allow_symbol_change:false,calendar:false,hide_top_toolbar:false,hide_legend:false,save_image:false,withdateranges:true,details:false,hotlist:false,studies:["RSI@tv-basicstudies"],show_popup_button:false,support_host:"https://www.tradingview.com"});
+document.getElementById("chart"+i).appendChild(s);
+});
+document.getElementById("fs").onclick=async()=>{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();};
+document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen",!!document.fullscreenElement));
+</script>
+</body>
+</html>
