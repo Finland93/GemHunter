@@ -3,109 +3,70 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bitcoin Trading Desk</title>
-<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
 body{background:#080d16;color:#e5e7eb;font-family:Arial;height:100vh;overflow:hidden}
-header{height:42px;background:#101827;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #263449}
-.logo{color:#F7931A;font-weight:bold;letter-spacing:1.5px}
-button{background:#24334a;color:white;border:1px solid #40516b;padding:6px 12px;cursor:pointer;border-radius:4px}
+header{height:42px;background:#101827;border-bottom:1px solid #263449;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.logo{font-size:14px;font-weight:bold;letter-spacing:1.5px;color:#F7931A}
+.status{font-size:11px;color:#39d98a}
 main{height:calc(100vh - 42px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px}
-.panel{min-width:0;min-height:0;background:#101827;border:1px solid #25334a;display:flex;flex-direction:column;border-radius:5px;overflow:hidden}
-.heading{height:27px;flex-shrink:0;background:#111d2d;color:#F7931A;padding:7px 10px;font-size:11px;font-weight:bold;display:flex;justify-content:space-between}
-.heading span:last-child{color:#8c9bb1;font-weight:normal}
-.chart{flex:1;min-height:0;width:100%}
-body.fullscreen header{display:none}
-body.fullscreen main{height:100vh}
+.chart{min-width:0;min-height:0;background:#101827;border:1px solid #25334a;border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
+.chart-title{height:27px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:11px;font-weight:bold;background:#111d2d;color:#F7931A}
+.chart-title span:last-child{color:#8c9bb1;font-weight:normal}
+.widget{flex:1;min-height:0;width:100%}
+.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
+#fullscreen{background:#24334a;border:1px solid #40516b;color:white;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:11px}
+body.fullscreen-mode header{display:none}
+body.fullscreen-mode main{height:100vh}
 @media(max-width:700px){body{height:auto;overflow:auto}main{height:auto;grid-template-columns:1fr;grid-template-rows:repeat(4,350px)}}
 </style>
 </head>
 <body>
-<header><div class="logo">₿ BITCOIN TRADING DESK</div><button id="fs">⛶ FULLSCREEN</button></header>
-<main id="dashboard"></main>
+<header>
+<div class="logo">₿ BITCOIN TRADING DESK</div>
+<div style="display:flex;align-items:center;gap:14px">
+<div class="status">● TRADINGVIEW EMBED</div>
+<button id="fullscreen">⛶ FULLSCREEN</button>
+</div>
+</header>
+<main>
+<section class="chart">
+<div class="chart-title"><span>BTCUSD · 1 MIN</span><span>SCALPING</span></div>
+<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{"autosize":true,"symbol":"BITSTAMP:BTCUSD","interval":"1","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
+</script></div></div>
+</section>
+<section class="chart">
+<div class="chart-title"><span>BTCUSD · 5 MIN</span><span>ENTRY TIMING</span></div>
+<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{"autosize":true,"symbol":"BITSTAMP:BTCUSD","interval":"5","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
+</script></div></div>
+</section>
+<section class="chart">
+<div class="chart-title"><span>BTCUSD · 30 MIN</span><span>TREND ANALYSIS</span></div>
+<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{"autosize":true,"symbol":"BITSTAMP:BTCUSD","interval":"30","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
+</script></div></div>
+</section>
+<section class="chart">
+<div class="chart-title"><span>BTCUSD · 1 HOUR</span><span>MARKET DIRECTION</span></div>
+<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+{"autosize":true,"symbol":"BITSTAMP:BTCUSD","interval":"60","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
+</script></div></div>
+</section>
+</main>
 <script>
-const SYMBOL="BTCUSDT";
-const TIMEFRAMES=[
-["1","1 MIN","SCALPING"],
-["5","5 MIN","ENTRY TIMING"],
-["30","30 MIN","TREND ANALYSIS"],
-["60","1 HOUR","MARKET DIRECTION"]
-];
-const main=document.getElementById("dashboard");
-const charts=[];
-
-async function loadChart(container,interval){
-const chart=LightweightCharts.createChart(container,{
-autoSize:true,
-layout:{background:{color:"#101827"},textColor:"#aab6c8"},
-grid:{vertLines:{color:"#1b293b"},horzLines:{color:"#1b293b"}},
-rightPriceScale:{borderColor:"#34445a"},
-timeScale:{borderColor:"#34445a",timeVisible:true,secondsVisible:false},
-crosshair:{mode:1}
+document.getElementById("fullscreen").addEventListener("click",async()=>{
+try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
+catch(e){alert("Fullscreen is unavailable.");}
 });
-const candles=chart.addSeries(LightweightCharts.CandlestickSeries,{
-upColor:"#26a69a",downColor:"#ef5350",
-borderVisible:false,wickUpColor:"#26a69a",wickDownColor:"#ef5350"
-});
-const rsi=chart.addSeries(LightweightCharts.LineSeries,{
-color:"#b58cff",lineWidth:2,
-priceScaleId:"rsi",
-});
-chart.priceScale("rsi").applyOptions({
-scaleMargins:{top:0.82,bottom:0.02},
-borderColor:"#34445a",
-});
-rsi.createPriceLine({price:70,color:"#ef5350",lineStyle:2,lineWidth:1});
-rsi.createPriceLine({price:30,color:"#26a69a",lineStyle:2,lineWidth:1});
-
-try{
-const url=`https://api.binance.com/api/v3/klines?symbol=${SYMBOL}&interval=${interval}m&limit=500`;
-const response=await fetch(url);
-if(!response.ok)throw Error("Market data unavailable");
-const raw=await response.json();
-const data=raw.map(x=>({
-time:Math.floor(x[0]/1000),
-open:+x[1],high:+x[2],low:+x[3],close:+x[4]
-}));
-candles.setData(data);
-const values=[];
-let gains=0,losses=0;
-for(let i=1;i<data.length;i++){
-const change=data[i].close-data[i-1].close;
-if(i<=14){if(change>0)gains+=change;else losses-=change;}
-if(i===14){gains/=14;losses/=14;}
-else if(i>14){gains=(gains*13+Math.max(change,0))/14;losses=(losses*13+Math.max(-change,0))/14;}
-if(i>=14){
-const rs=losses===0?100:gains/losses;
-values.push({time:data[i].time,value:100-100/(1+rs)});
-}
-}
-rsi.setData(values);
-chart.timeScale().fitContent();
-const ws=new WebSocket("wss://stream.binance.com:9443/ws/"+SYMBOL.toLowerCase()+"@kline_"+interval+"m");
-ws.onmessage=e=>{
-const k=JSON.parse(e.data).k;
-candles.update({time:Math.floor(k.t/1000),open:+k.o,high:+k.h,low:+k.l,close:+k.c});
-};
-charts.push({chart,ws});
-}catch(e){
-container.innerHTML='<div style="padding:20px;color:#ef5350;font-size:12px">Unable to load market data. Check your internet connection.</div>';
-}
-}
-TIMEFRAMES.forEach(([interval,label,desc])=>{
-const panel=document.createElement("section");
-panel.className="panel";
-panel.innerHTML=`<div class="heading"><span>BTCUSDT · ${label}</span><span>${desc}</span></div><div class="chart"></div>`;
-main.appendChild(panel);
-loadChart(panel.querySelector(".chart"),interval);
-});
-document.getElementById("fs").onclick=async()=>{
-if(!document.fullscreenElement)await document.documentElement.requestFullscreen();
-else await document.exitFullscreen();
-};
-document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen",!!document.fullscreenElement));
+document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen-mode",!!document.fullscreenElement));
 </script>
 </body>
 </html>
