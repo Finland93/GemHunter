@@ -1,197 +1,7 @@
 
- //@version=6
-indicator("Scalping Trend & Sessions", shorttitle="STS", overlay=true, format=format.price, precision=2, max_lines_count=500, max_labels_count=500)
-
-// =====================================================
-// ATR SETTINGS
-// =====================================================
-
-Periods = input.int(title="ATR Period", defval=10)
-src = input.source(hl2, title="Source")
-Multiplier1 = input.float(title="ATR Multiplier 1", step=0.1, defval=0.8)
-Multiplier2 = input.float(title="ATR Multiplier 2", step=0.1, defval=1.6)
-changeATR = input.bool(title="Change ATR Calculation Method?", defval=true)
-showsignals = input.bool(title="Show Buy/Sell Signals?", defval=true)
-highlighting = input.bool(title="Highlighter On/Off?", defval=true)
-showTable = input.bool(true, title="Show Signal Explanation Table?")
-
-darkGreen = color.rgb(0, 100, 0)
-brightGreen = color.rgb(0, 255, 0)
-darkRed = color.rgb(139, 0, 0)
-brightRed = color.rgb(255, 0, 0)
-
-atr2 = ta.sma(ta.tr, Periods)
-atr = changeATR ? ta.atr(Periods) : atr2
-
-// =====================================================
-// ATR INITIAL - MULTIPLIER 0.8
-// =====================================================
-
-up = src - Multiplier1 * atr
-up1 = nz(up[1], up)
-up := close[1] > up1 ? math.max(up, up1) : up
-
-dn = src + Multiplier1 * atr
-dn1 = nz(dn[1], dn)
-dn := close[1] < dn1 ? math.min(dn, dn1) : dn
-
-trend = 1
-trend := nz(trend[1], trend)
-trend := trend == -1 and close > dn1 ? 1 : trend == 1 and close < up1 ? -1 : trend
-
-upPlot = plot(trend == 1 ? up : na, title="Initial Up Trend", style=plot.style_linebr, linewidth=2, color=darkGreen)
-
-buySignal = trend == 1 and trend[1] == -1
-
-plotshape(buySignal ? up : na, title="Initial UpTrend Begins", location=location.absolute, style=shape.circle, size=size.tiny, color=darkGreen)
-
-plotshape(buySignal and showsignals ? up : na, title="Initial Buy", text="BUY", location=location.absolute, style=shape.labelup, size=size.tiny, color=darkGreen, textcolor=color.white)
-
-dnPlot = plot(trend == 1 ? na : dn, title="Initial Down Trend", style=plot.style_linebr, linewidth=2, color=darkRed)
-
-sellSignal = trend == -1 and trend[1] == 1
-
-plotshape(sellSignal ? dn : na, title="Initial DownTrend Begins", location=location.absolute, style=shape.circle, size=size.tiny, color=darkRed)
-
-plotshape(sellSignal and showsignals ? dn : na, title="Initial Sell", text="SELL", location=location.absolute, style=shape.labeldown, size=size.tiny, color=darkRed, textcolor=color.white)
-
-mPlot = plot(ohlc4, title="Initial Fill Helper", style=plot.style_circles, linewidth=1, display=display.none)
-
-longFillColor = highlighting ? trend == 1 ? color.green : color.white : color.white
-shortFillColor = highlighting ? trend == -1 ? color.red : color.white : color.white
-
-fill(mPlot, upPlot, title="Initial UpTrend Highlighter", color=color.new(longFillColor, 90))
-fill(mPlot, dnPlot, title="Initial DownTrend Highlighter", color=color.new(shortFillColor, 90))
-
-alertcondition(buySignal, title="SBST Buy", message="SBST Buy!")
-alertcondition(sellSignal, title="SBST Sell", message="SBST Sell!")
-
-changeCond = trend != trend[1]
-alertcondition(changeCond, title="SBST Direction Change", message="SBST has changed direction!")
-
-// =====================================================
-// ATR CONFIRMED - MULTIPLIER 1.6
-// =====================================================
-
-upx = src - Multiplier2 * atr
-upx1 = nz(upx[1], upx)
-upx := close[1] > upx1 ? math.max(upx, upx1) : upx
-
-dnx = src + Multiplier2 * atr
-dnx1 = nz(dnx[1], dnx)
-dnx := close[1] < dnx1 ? math.min(dnx, dnx1) : dnx
-
-trendx = 1
-trendx := nz(trendx[1], trendx)
-trendx := trendx == -1 and close > dnx1 ? 1 : trendx == 1 and close < upx1 ? -1 : trendx
-
-upxPlot = plot(trendx == 1 ? upx : na, title="Confirmed Up Trend", style=plot.style_linebr, linewidth=2, color=brightGreen)
-
-buySignalx = trendx == 1 and trendx[1] == -1
-
-plotshape(buySignalx ? upx : na, title="Confirmed UpTrend Begins", location=location.absolute, style=shape.circle, size=size.tiny, color=brightGreen)
-
-plotshape(buySignalx and showsignals ? upx : na, title="Confirmed Buy", text="BUY", location=location.absolute, style=shape.labelup, size=size.tiny, color=brightGreen, textcolor=color.black)
-
-dnxPlot = plot(trendx == 1 ? na : dnx, title="Confirmed Down Trend", style=plot.style_linebr, linewidth=2, color=brightRed)
-
-sellSignalx = trendx == -1 and trendx[1] == 1
-
-plotshape(sellSignalx ? dnx : na, title="Confirmed DownTrend Begins", location=location.absolute, style=shape.circle, size=size.tiny, color=brightRed)
-
-plotshape(sellSignalx and showsignals ? dnx : na, title="Confirmed Sell", text="SELL", location=location.absolute, style=shape.labeldown, size=size.tiny, color=brightRed, textcolor=color.white)
-
-mxPlot = plot(ohlc4, title="Confirmed Fill Helper", style=plot.style_circles, linewidth=1, display=display.none)
-
-longFillColorx = highlighting ? trendx == 1 ? color.green : color.white : color.white
-shortFillColorx = highlighting ? trendx == -1 ? color.red : color.white : color.white
-
-fill(mxPlot, upxPlot, title="Confirmed UpTrend Highlighter", color=color.new(longFillColorx, 90))
-fill(mxPlot, dnxPlot, title="Confirmed DownTrend Highlighter", color=color.new(shortFillColorx, 90))
-
-alertcondition(buySignalx, title="SBST Buy Confirm", message="SBST Buy Direction Confirmed!")
-alertcondition(sellSignalx, title="SBST Sell Confirm", message="SBST Sell Direction Confirmed!")
-
-changeCondx = trendx != trendx[1]
-alertcondition(changeCondx, title="SBST Direction Confirmation", message="SBST has confirmed direction!")
-
-// =====================================================
-// ATR SIGNAL TABLE
-// =====================================================
-
-var table signalTable = table.new(position.top_right, 2, 5, border_width=2, border_color=color.white, frame_color=color.white, frame_width=2)
-
-if barstate.islast
-    if showTable
-        table.cell(signalTable, 0, 0, "SIGNAL", bgcolor=color.rgb(20, 20, 20), text_color=color.white, text_size=size.small)
-        table.cell(signalTable, 1, 0, "EXPLANATION", bgcolor=color.rgb(20, 20, 20), text_color=color.white, text_size=size.small)
-
-        table.cell(signalTable, 0, 1, "BUY", bgcolor=darkGreen, text_color=color.white, text_size=size.small)
-        table.cell(signalTable, 1, 1, "INITIAL BUY - ATR 0.8", bgcolor=color.rgb(20, 20, 20), text_color=color.white, text_size=size.small)
-
-        table.cell(signalTable, 0, 2, "BUY CONFIRM", bgcolor=brightGreen, text_color=color.black, text_size=size.small)
-        table.cell(signalTable, 1, 2, "CONFIRMED BUY - ATR 1.6", bgcolor=color.rgb(20, 20, 20), text_color=color.white, text_size=size.small)
-
-        table.cell(signalTable, 0, 3, "SELL", bgcolor=darkRed, text_color=color.white, text_size=size.small)
-        table.cell(signalTable, 1, 3, "INITIAL SELL - ATR 0.8", bgcolor=color.rgb(20, 20, 20), text_color=color.white, text_size=size.small)
-
-        table.cell(signalTable, 0, 4, "SELL CONFIRM", bgcolor=brightRed, text_color=color.white, text_size=size.small)
-        table.cell(signalTable, 1, 4, "CONFIRMED SELL - ATR 1.6", bgcolor=color.rgb(20, 20, 20), text_color=color.white, text_size=size.small)
-    else
-        table.clear(signalTable, 0, 0, 1, 4)
-
-// =====================================================
-// KER TREND - VARIATION C
-// =====================================================
-
-ker2Length = input.int(14, "KER Main Lookback", minval=2, maxval=200, group="KER TREND C")
-ker2FastLength = input.int(7, "KER Fast Lookback", minval=2, maxval=100, group="KER TREND C")
-
-ker2EntryThreshold = input.float(0.25, "Trend Entry Threshold", minval=0.05, maxval=1.0, step=0.01, group="KER TREND C")
-ker2ReversalThreshold = input.float(0.16, "Trend Reversal Threshold", minval=0.05, maxval=1.0, step=0.01, group="KER TREND C")
-
-ker2ShowBackground = input.bool(true, "Show Trend Background", group="KER TREND C")
-ker2ShowTable = input.bool(true, "Show Trend Status Table", group="KER TREND C")
-
-ker2Direction = close - close[ker2Length]
-ker2Volatility = ta.sma(math.abs(ta.change(close)), ker2Length) * ker2Length
-
-ker2ER = not na(ker2Volatility) and ker2Volatility > 0 and not na(close[ker2Length]) ? ker2Direction / ker2Volatility : 0.0
-
-ker2FastDirection = close - close[ker2FastLength]
-ker2FastVolatility = ta.sma(math.abs(ta.change(close)), ker2FastLength) * ker2FastLength
-
-ker2FastER = not na(ker2FastVolatility) and ker2FastVolatility > 0 and not na(close[ker2FastLength]) ? ker2FastDirection / ker2FastVolatility : 0.0
-
-var int ker2Trend = 0
-
-if ker2Trend == 0
-    if ker2ER >= ker2EntryThreshold
-        ker2Trend := 1
-    else if ker2ER <= -ker2EntryThreshold
-        ker2Trend := -1
-else if ker2Trend == 1
-    if ker2FastER <= -ker2ReversalThreshold and ker2ER < 0
-        ker2Trend := -1
-else if ker2Trend == -1
-    if ker2FastER >= ker2ReversalThreshold and ker2ER > 0
-        ker2Trend := 1
-
-ker2Background = ker2Trend == 1 ? color.new(color.green, 90) : ker2Trend == -1 ? color.new(color.red, 90) : na
-
-bgcolor(ker2ShowBackground ? ker2Background : na, title="KER C Trend Background")
-
-var table ker2Table = table.new(position.bottom_left, 1, 1, border_width=1, border_color=color.white)
-
-if barstate.islast
-    if ker2ShowTable
-        table.cell(ker2Table, 0, 0, ker2Trend == 1 ? "TREND : UP" : ker2Trend == -1 ? "TREND : DOWN" : "TREND : WAIT", bgcolor=ker2Trend == 1 ? color.green : ker2Trend == -1 ? color.red : color.gray, text_color=color.white, text_size=size.normal)
-    else
-        table.clear(ker2Table, 0, 0, 0, 0)
-
-// =====================================================
-// TRADING SESSIONS START
-// =====================================================
+ // =====================================================
+ // TRADING SESSIONS START
+ // =====================================================
 
 ts2ShowAsia = input.bool(true, "Asia Open / Close", group="TRADING SESSIONS")
 ts2ShowLondon = input.bool(true, "London Open / Close", group="TRADING SESSIONS")
@@ -210,10 +20,14 @@ ts2ATRLength = input.int(14, "Text Distance ATR Length", minval=1, maxval=200, g
 
 ts2ATR = ta.atr(ts2ATRLength)
 
+// SESSION STATES
+
 ts2Asia = not na(time(timeframe.period, "0900-1800:23456", "Asia/Tokyo"))
 ts2London = not na(time(timeframe.period, "0800-1700:23456", "Europe/London"))
 ts2NY = not na(time(timeframe.period, "0800-1700:23456", "America/New_York"))
 ts2Stock = not na(time(timeframe.period, "0930-1600:23456", "America/New_York"))
+
+// HISTORICAL EVENTS - ORIGINAL METHOD PRESERVED
 
 ts2AsiaOpen = ts2Asia and not ts2Asia[1]
 ts2AsiaClose = not ts2Asia and ts2Asia[1]
@@ -226,6 +40,8 @@ ts2NYClose = not ts2NY and ts2NY[1]
 
 ts2StockOpen = ts2Stock and not ts2Stock[1]
 ts2StockClose = not ts2Stock and ts2Stock[1]
+
+// HISTORICAL DRAWING
 
 ts2DrawEvent(_event, _txt, _clr) =>
     if _event
@@ -240,11 +56,9 @@ ts2DrawEvent(_event, _txt, _clr) =>
              width=ts2LineWidth,
              style=line.style_dashed)
 
-        float textPosition = low - (ts2ATR * ts2TextOffset)
-
         label.new(
              x=bar_index,
-             y=textPosition,
+             y=low - (ts2ATR * ts2TextOffset),
              text=_txt,
              xloc=xloc.bar_index,
              yloc=yloc.price,
@@ -253,6 +67,8 @@ ts2DrawEvent(_event, _txt, _clr) =>
              textcolor=_clr,
              size=size.small,
              textalign=text.align_left)
+
+// DRAW ALL HISTORICAL EVENTS
 
 if ts2ShowAsia
     ts2DrawEvent(ts2AsiaOpen, "ASIAN MARKET OPEN", ts2AsiaColor)
@@ -269,6 +85,100 @@ if ts2ShowNY
 if ts2ShowStock
     ts2DrawEvent(ts2StockOpen, "US STOCK MARKET OPEN", ts2StockColor)
     ts2DrawEvent(ts2StockClose, "US STOCK MARKET CLOSED", ts2StockColor)
+
+// =====================================================
+// FUTURE EVENTS
+// =====================================================
+
+// Find next weekday event in the relevant timezone.
+// Session schedule: Monday-Friday.
+
+ts2NextEvent(_hour, _minute, _timezone) =>
+    int y = year(timenow, _timezone)
+    int m = month(timenow, _timezone)
+    int d = dayofmonth(timenow, _timezone)
+
+    int candidate = timestamp(_timezone, y, m, d, _hour, _minute)
+
+    if candidate <= timenow
+        candidate := timestamp(_timezone, y, m, d + 1, _hour, _minute)
+
+    int dow = dayofweek(candidate, _timezone)
+
+    if dow == dayofweek.saturday
+        candidate := timestamp(_timezone, y, m, d + 3, _hour, _minute)
+    else if dow == dayofweek.sunday
+        candidate := timestamp(_timezone, y, m, d + 2, _hour, _minute)
+
+    candidate
+
+// Future drawing objects
+
+var line[] ts2FutureLines = array.new_line()
+var label[] ts2FutureLabels = array.new_label()
+
+// Create future event
+
+ts2DrawFuture(_time, _txt, _clr) =>
+    line ln = line.new(
+         x1=_time,
+         y1=close,
+         x2=_time,
+         y2=close + syminfo.mintick,
+         xloc=xloc.bar_time,
+         extend=extend.both,
+         color=_clr,
+         width=ts2LineWidth,
+         style=line.style_dashed)
+
+    label lb = label.new(
+         x=_time,
+         y=low - ts2ATR * ts2TextOffset,
+         text=_txt,
+         xloc=xloc.bar_time,
+         yloc=yloc.price,
+         style=label.style_none,
+         color=color.new(color.black, 100),
+         textcolor=_clr,
+         size=size.small,
+         textalign=text.align_left)
+
+    array.push(ts2FutureLines, ln)
+    array.push(ts2FutureLabels, lb)
+
+// Update future objects without deleting historical objects
+
+if barstate.islast
+    if array.size(ts2FutureLines) > 0
+        for i = 0 to array.size(ts2FutureLines) - 1
+            line.delete(array.get(ts2FutureLines, i))
+
+    if array.size(ts2FutureLabels) > 0
+        for i = 0 to array.size(ts2FutureLabels) - 1
+            label.delete(array.get(ts2FutureLabels, i))
+
+    array.clear(ts2FutureLines)
+    array.clear(ts2FutureLabels)
+
+    if ts2ShowAsia
+        ts2DrawFuture(ts2NextEvent(9, 0, "Asia/Tokyo"), "ASIAN MARKET OPEN", ts2AsiaColor)
+        ts2DrawFuture(ts2NextEvent(18, 0, "Asia/Tokyo"), "ASIAN MARKET CLOSED", ts2AsiaColor)
+
+    if ts2ShowLondon
+        ts2DrawFuture(ts2NextEvent(8, 0, "Europe/London"), "LONDON MARKET OPEN", ts2LondonColor)
+        ts2DrawFuture(ts2NextEvent(17, 0, "Europe/London"), "LONDON MARKET CLOSED", ts2LondonColor)
+
+    if ts2ShowNY
+        ts2DrawFuture(ts2NextEvent(8, 0, "America/New_York"), "NEW YORK FX OPEN", ts2NYColor)
+        ts2DrawFuture(ts2NextEvent(17, 0, "America/New_York"), "NEW YORK FX CLOSED", ts2NYColor)
+
+    if ts2ShowStock
+        ts2DrawFuture(ts2NextEvent(9, 30, "America/New_York"), "US STOCK MARKET OPEN", ts2StockColor)
+        ts2DrawFuture(ts2NextEvent(16, 0, "America/New_York"), "US STOCK MARKET CLOSED", ts2StockColor)
+
+// =====================================================
+// CURRENT MARKET TABLE
+// =====================================================
 
 string ts2Market = "CLOSED"
 color ts2MarketColor = color.gray
