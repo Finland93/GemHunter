@@ -3,70 +3,40 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gold Trading Desk</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080d16;color:#e5e7eb;font-family:Arial;height:100vh;overflow:hidden}
-header{height:42px;background:#101827;border-bottom:1px solid #263449;display:flex;align-items:center;justify-content:space-between;padding:0 16px}
-.logo{font-size:14px;font-weight:bold;letter-spacing:1.5px;color:#E8BE64}
-.status{font-size:11px;color:#39d98a}
+*{box-sizing:border-box}body{margin:0;background:#080d16;color:#fff;font-family:Arial;height:100vh;overflow:hidden}
+header{height:42px;background:#101827;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #263449}
+.logo{color:#E8BE64;font-weight:bold;letter-spacing:1.5px}
+button{background:#24334a;color:white;border:1px solid #40516b;padding:7px 13px;border-radius:4px;cursor:pointer}
 main{height:calc(100vh - 42px);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px}
-.chart{min-width:0;min-height:0;background:#101827;border:1px solid #25334a;border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
-.chart-title{height:27px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-size:11px;font-weight:bold;background:#111d2d;color:#E8BE64}
-.chart-title span:last-child{color:#8c9bb1;font-weight:normal}
-.widget{flex:1;min-height:0;width:100%}
-.tradingview-widget-container,.tradingview-widget-container__widget{height:100%;width:100%}
-#fullscreen{background:#24334a;border:1px solid #40516b;color:white;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:11px}
-body.fullscreen-mode header{display:none}
-body.fullscreen-mode main{height:100vh}
+.panel{min-width:0;min-height:0;background:#101827;border:1px solid #25334a;border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
+.heading{height:27px;flex-shrink:0;background:#111d2d;color:#E8BE64;padding:7px 10px;font-size:11px;font-weight:bold;display:flex;justify-content:space-between}
+.heading span:last-child{color:#8c9bb1;font-weight:normal}
+.chart{flex:1;min-height:0}
+body.fullscreen header{display:none}body.fullscreen main{height:100vh}
 @media(max-width:700px){body{height:auto;overflow:auto}main{height:auto;grid-template-columns:1fr;grid-template-rows:repeat(4,350px)}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Au GOLD TRADING DESK</div>
-<div style="display:flex;align-items:center;gap:14px">
-<div class="status">● TRADINGVIEW EMBED</div>
-<button id="fullscreen">⛶ FULLSCREEN</button>
-</div>
-</header>
-<main>
-<section class="chart">
-<div class="chart-title"><span>XAUUSD · 1 MIN</span><span>SCALPING</span></div>
-<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"1","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
-</script></div></div>
-</section>
-<section class="chart">
-<div class="chart-title"><span>XAUUSD · 5 MIN</span><span>ENTRY TIMING</span></div>
-<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"5","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
-</script></div></div>
-</section>
-<section class="chart">
-<div class="chart-title"><span>XAUUSD · 30 MIN</span><span>TREND ANALYSIS</span></div>
-<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"30","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
-</script></div></div>
-</section>
-<section class="chart">
-<div class="chart-title"><span>XAUUSD · 1 HOUR</span><span>MARKET DIRECTION</span></div>
-<div class="widget"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"OANDA:XAUUSD","interval":"60","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":false,"calendar":false,"hide_top_toolbar":false,"hide_legend":false,"save_image":false,"studies":["RSI@tv-basicstudies"],"support_host":"https://www.tradingview.com"}
-</script></div></div>
-</section>
-</main>
+<header><div class="logo">Au GOLD TRADING DESK</div><button id="fs">⛶ FULLSCREEN</button></header>
+<main id="dashboard"></main>
 <script>
-document.getElementById("fullscreen").addEventListener("click",async()=>{
-try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}
-catch(e){alert("Fullscreen is unavailable.");}
+const SYMBOL="OANDA:XAUUSD";
+const FRAMES=[["1","1 MIN","SCALPING"],["5","5 MIN","ENTRY TIMING"],["30","30 MIN","TREND ANALYSIS"],["60","1 HOUR","MARKET DIRECTION"]];
+const root=document.getElementById("dashboard");
+FRAMES.forEach(([tf,label,desc],i)=>{
+const p=document.createElement("section");p.className="panel";
+p.innerHTML=`<div class="heading"><span>XAUUSD · ${label}</span><span>${desc}</span></div><div class="chart" id="chart${i}"></div>`;
+root.appendChild(p);
+const s=document.createElement("script");
+s.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";s.async=true;
+s.innerHTML=JSON.stringify({autosize:true,symbol:SYMBOL,interval:tf,timezone:"Etc/UTC",theme:"dark",style:"1",locale:"en",allow_symbol_change:false,calendar:false,hide_top_toolbar:false,hide_legend:false,save_image:false,withdateranges:true,details:false,hotlist:false,studies:["RSI@tv-basicstudies"],show_popup_button:false,support_host:"https://www.tradingview.com"});
+document.getElementById("chart"+i).appendChild(s);
 });
-document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen-mode",!!document.fullscreenElement));
+document.getElementById("fs").onclick=async()=>{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();};
+document.addEventListener("fullscreenchange",()=>document.body.classList.toggle("fullscreen",!!document.fullscreenElement));
 </script>
 </body>
 </html>
