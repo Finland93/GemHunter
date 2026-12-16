@@ -143,6 +143,48 @@ GemHunter already uses MACD internally; **MACD+** is a separate, deeper momentum
 
 ---
 
+# Scalping Trend & Sessions (STS)
+
+**Scalping Trend & Sessions (STS)** is an independent, standalone TradingView Pine Script v6 indicator designed for short-term trading, scalping, trend identification, and global market session monitoring.
+
+STS combines dual ATR-based Buy/Sell signals, Kaufman Efficiency Ratio (KER) trend detection, and timezone-aware trading session markers.
+
+### Features
+
+- **Dual ATR Buy/Sell Signals** — Initial signals using ATR 0.8 and confirmed signals using ATR 1.6.
+- **KER Trend Detection** — Dual-lookback Kaufman Efficiency Ratio for directional trend identification.
+- **Trend Background** — Green bullish and red bearish market conditions.
+- **Live Trend Status** — Compact trend status table.
+- **Trading Sessions** — Asian, London, New York FX, and US stock market opening and closing markers.
+- **Automatic DST Handling** — Timezone-aware calculations that automatically account for daylight saving time.
+- **Current Market Table** — Displays the currently active trading session.
+- **Session Event Labels** — Clearly positioned labels for market openings and closings.
+
+### Quick Start
+
+1. Open [TradingView](https://www.tradingview.com/).
+2. Open the Pine Editor.
+3. Open the [STS source code](https://github.com/Finland93/GemHunter/blob/main/sts.pine).
+4. Copy the script into Pine Editor.
+5. Click **Add to Chart**.
+
+### Original ATR Indicator Attribution
+
+The original ATR-based Super Buy & Sell Trend implementation is based on the work of **Triex**.
+
+Original source:
+[Triex – Super Buy & Sell Trend TradingView Indicator](https://github.com/Triex/TriexDev-SuperBuySellTrend-TradingView-Trend-Indicator/tree/master)
+
+STS builds on this original ATR-based signal concept with additional KER trend detection, market session visualization, and other functionality.
+
+### Source Code
+
+[**Scalping Trend & Sessions (sts.pine)**](https://github.com/Finland93/GemHunter/blob/main/sts.pine)
+
+STS is an independent standalone indicator and does not require GemHunter or MACD Integration.
+
+---
+
 ## Educational References
 
 - [MACD – Investopedia](https://www.investopedia.com/terms/m/macd.asp)
