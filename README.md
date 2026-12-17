@@ -8,12 +8,29 @@ Live trend screeners that run in your browser, and free TradingView indicators (
 
 | Tool | What it is |
 |---|---|
+| **[Screener dashboard](https://finland93.github.io/GemHunter/screener-dashboard.html)** | **Search any symbol** and see its trend, four charts and STS signals on one page. |
 | [Live screeners](#live-screeners) | 17 web pages with a live price, trend and four charts. No account needed. |
 | [STS](#sts-indicator) | **The recommended TradingView indicator.** Signals, trend and market hours. |
 | [GemHunter v4](#legacy-indicator-gemhunter-v4) | Older trend indicator, still available. |
 | [MACD+](#companion-macd-integration-macd) | Older MACD companion for GemHunter. |
 
 > Educational tools, not financial advice. No indicator can predict the market reliably.
+
+---
+
+# Screener Dashboard
+
+**[Open the dashboard](https://finland93.github.io/GemHunter/screener-dashboard.html)**
+
+Type a symbol or a name, for example `AAPL`, `tesla`, `BTC` or `brent`, and press Enter. The page changes the market without reloading.
+
+- **Symbols:** cryptocurrencies, US stocks and ETFs, metals, oil and natural gas that are listed on Binance futures, more than 700 in total.
+- **STS signals** on every chart: BUY / SELL, early turns, ATR lines and the trend background, with the same rules and default settings as the TradingView indicator. The **STS SIGNALS** button turns them on and off. They are information about the trend, not orders to buy or sell.
+- **Both Fear & Greed meters:** stocks and crypto.
+- **Direct links:** add the symbol to the address, for example [`screener-dashboard.html#AAPL`](https://finland93.github.io/GemHunter/screener-dashboard.html#AAPL).
+- **New listings** can show *NOT ENOUGH DATA* for the long term trend until there are 120 days of history.
+
+Signals can differ slightly from TradingView, because the prices come from a different source.
 
 ---
 

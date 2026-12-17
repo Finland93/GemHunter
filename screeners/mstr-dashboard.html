@@ -73,21 +73,21 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
 .trend.changed{animation:flash .6s alternate infinite}
 @keyframes flash{to{filter:brightness(1.7)}}
 @media(prefers-reduced-motion:reduce){.trend.changed{animation:none;outline:3px solid #fff}}
-#gauge{--g:#8c9bb1;display:flex;align-items:center;gap:12px;min-width:330px}
-#gauge svg{width:150px;flex-shrink:0}
-#gauge div{display:flex;flex-direction:column;gap:2px}
-#gauge label{font-size:14px;color:#d5deea}
-#gauge b{font-size:36px;line-height:1.05;color:var(--g);font-variant-numeric:tabular-nums}
-#gauge span{font-size:16px;color:var(--g);font-weight:bold}
-#gauge small{font-size:13px;color:#a9b6c9}
-#needle{transform-origin:60px 58px;transform:rotate(-90deg);opacity:0;transition:transform .8s}
+.gauge{--g:#8c9bb1;display:flex;align-items:center;gap:12px;min-width:330px}
+.gauge svg{width:150px;flex-shrink:0}
+.gauge div{display:flex;flex-direction:column;gap:2px}
+.gauge label{font-size:14px;color:#d5deea}
+.gauge b{font-size:36px;line-height:1.05;color:var(--g);font-variant-numeric:tabular-nums}
+.gauge span{font-size:16px;color:var(--g);font-weight:bold}
+.gauge small{font-size:13px;color:#a9b6c9}
+.needle{transform-origin:60px 58px;transform:rotate(-90deg);opacity:0;transition:transform .8s}
 @media(max-width:1600px) and (min-width:901px){
   #bar{flex-wrap:nowrap;min-height:0}
   #bar>div{padding:6px 9px}
   .trend{min-width:0;flex:1.5}.trend label small{display:none}.trend .main b{font-size:28px}.trend .prob{font-size:20px!important}
   .trend .note{font-size:14px}.chips i{font-size:13px;padding:2px 5px}
   .cell.wide{flex:1.5;min-width:0}#sessions i{font-size:13px;padding:2px 5px}#sessions small{font-size:12px;margin-left:5px}
-  #gauge{min-width:0;gap:8px}#gauge svg{width:84px}#gauge b{font-size:28px}#gauge small{max-width:110px}
+  .gauge{min-width:0;gap:8px}.gauge svg{width:84px}.gauge b{font-size:28px}.gauge small{max-width:110px}
 }
 .heading .score{font-size:17px}.heading .score.yes{color:#2fc4a5}.heading .score.no{color:#ff7b78}
 .votes{flex-shrink:0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:3px;background:#0c1422;border-bottom:1px solid #25334a;min-height:30px}
@@ -98,11 +98,32 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
 .logo a:hover,.logo a:focus-visible{color:var(--accent)}
 .name{display:flex;align-items:center;white-space:pre}
 .name button{font-size:14px;padding:3px 9px;margin-right:4px;font-weight:bold}
+
+/* Hakusivu */
+#logo{display:flex}
+#find{position:relative;flex:0 1 380px}
+#find input{width:100%;font-size:17px;padding:8px 12px;background:#080d16;color:#fff;border:2px solid var(--accent);border-radius:5px}
+#find input::placeholder{color:#a9b6c9;opacity:1}
+#find input:focus{outline:2px solid #fff;outline-offset:1px}
+#results{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:max(100%,340px);max-height:min(60vh,480px);overflow:auto;background:#101827;border:1px solid #40516b;border-radius:5px;box-shadow:0 10px 30px #000c}
+#results div{display:flex;align-items:center;gap:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+#results div:hover{background:#1b273a}#results div[aria-selected=true]{background:#27405f}
+#results span{color:#c3cede;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results i{margin-left:auto;font-style:normal;font-size:13px;font-weight:bold;color:#e8be64}#results i.crypto{color:#9db7ff}#results i.stock{color:#7fe0b0}
+#results p{margin:0;padding:12px;color:#c3cede}
+#bar>.gauges{display:flex;flex-direction:column;justify-content:space-around;gap:4px;padding:4px 10px;min-width:290px}
+.gauges .gauge{min-width:0;gap:10px}
+.gauges .gauge svg{width:88px}
+.gauges .gauge>div{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:baseline}
+.gauges .gauge label,.gauges .gauge small{grid-column:1/-1;max-width:none}
+.gauges .gauge b{font-size:24px}.gauges .gauge small{font-size:12px}
+@media(max-width:1600px) and (min-width:901px){#bar>.gauges{min-width:0}.gauges .gauge svg{width:62px}}
+@media(max-width:900px){#find{order:3;flex:1 1 100%}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#FFB366"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">MSTR</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><span>STRATEGY SCREENER <i>- <a href="https://finland93.github.io/GemHunter/" title="Back to the STS home page">STS</a></i></span></div>
+  <div class="logo"><span id="logo"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#FFB366"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">MSTR</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg></span><span><span id="name">STRATEGY</span> SCREENER <i>- <a href="https://finland93.github.io/GemHunter/" title="Back to the STS home page">STS</a></i></span></div>
   <div class="live"><b id="price">–</b><span id="conn" class="bad">connecting…</span></div>
   <div class="buttons">
     <button id="fs">⛶ FULLSCREEN</button>
@@ -113,7 +134,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
   <div id="short" class="trend wait"><label>SHORT TERM TREND<time></time></label><div class="main"><b class="dir">LOADING</b><b class="prob"></b></div><span class="note"></span><div class="chips"></div></div>
   <div id="long" class="trend wait"><label>LONG TERM TREND<time></time></label><div class="main"><b class="dir">LOADING</b><b class="prob"></b></div><span class="note"></span><div class="chips"></div></div>
   <div class="cell wide"><label>Markets, Helsinki time</label><div id="sessions"></div></div>
-  <div id="gauge"><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke-width="11"><path d="M14.0 56.8A46 46 0 0 1 26.7 26.3" stroke="#ef5350"/><path d="M28.3 24.7A46 46 0 0 1 51.7 12.8" stroke="#ff9f43"/><path d="M53.9 12.4A46 46 0 0 1 66.1 12.4" stroke="#f2c94c"/><path d="M68.3 12.8A46 46 0 0 1 91.7 24.7" stroke="#8bd17c"/><path d="M93.3 26.3A46 46 0 0 1 106.0 56.8" stroke="#26a69a"/></g><g id="needle"><path d="M57.5 58L60 20l2.5 38z" fill="#fff"/></g><circle cx="60" cy="58" r="5" fill="#fff"/></svg><div><label>STOCK FEAR &amp; GREED</label><b id="fng">–</b><span id="fngText"></span><small id="fngDate"></small></div></div>
+  <div class="gauge" data-fng="stock"><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke-width="11"><path d="M14.0 56.8A46 46 0 0 1 26.7 26.3" stroke="#ef5350"/><path d="M28.3 24.7A46 46 0 0 1 51.7 12.8" stroke="#ff9f43"/><path d="M53.9 12.4A46 46 0 0 1 66.1 12.4" stroke="#f2c94c"/><path d="M68.3 12.8A46 46 0 0 1 91.7 24.7" stroke="#8bd17c"/><path d="M93.3 26.3A46 46 0 0 1 106.0 56.8" stroke="#26a69a"/></g><g class="needle"><path d="M57.5 58L60 20l2.5 38z" fill="#fff"/></g><circle cx="60" cy="58" r="5" fill="#fff"/></svg><div><label>STOCK FEAR &amp; GREED</label><b>–</b><span></span><small></small></div></div>
 </section>
 <main id="dashboard"></main>
 <script>window.ASSET = {"kind":"stock","ticker":"MSTR","symbol":"MSTRUSDT","hl":"xyz:MSTR","color":"#FFB366","dp":2};</script>
@@ -384,17 +405,18 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
   function analyse(c) {
     const tf = Object.fromEntries([...CHARTS, '4h', '1d'].map(k => [k, votes(c[k], k !== '1d')]));
     const d = c['1d'], extra = c['15m'] && votes(c['15m'], true);      // 15m vain omaan kaavioonsa, ei pisteisiin
-    if (Object.values(tf).some(x => !x) || d.length <= 120) return null;
+    if (CHARTS.some(k => !tf[k])) return null;
+    const enough = tf['4h'] && tf['1d'] && d.length > 120;      // uusilla kohteilla pitkää historiaa ei vielä ole
     if (extra) tf['15m'] = extra;
-    const days = DAYS.map(n => sign(d.at(-1) - d.at(-1 - n)));
-    const ts = days.reduce((a, b) => a + b, 0);
+    const days = !enough ? null : DAYS.map(n => sign(d.at(-1) - d.at(-1 - n)));
+    const ts = days ? days.reduce((a, b) => a + b, 0) : 0;
 
-    const L = ts + tf['1d'].score + tf['4h'].score, l = Math.abs(L);
+    const L = enough ? ts + tf['1d'].score + tf['4h'].score : 0, l = Math.abs(L);
     const strength = (n, strong, moderate) => n >= strong ? 'strong' : n >= moderate ? 'moderate' : 'weak';
-    const long = { dir: sign(L) || sign(ts) || tf['1d'].dir, score: L, max: 12, level: strength(l, 10, 5) };
+    const long = !enough ? null : { dir: sign(L) || sign(ts) || tf['1d'].dir, score: L, max: 12, level: strength(l, 10, 5) };
 
     const S = CHARTS.reduce((a, k) => a + tf[k].score, 0), s = Math.abs(S);
-    const short = { dir: sign(S) || long.dir, score: S, max: 20, level: strength(s, 14, 8) };
+    const short = { dir: sign(S) || (long ? long.dir : tf['1h'].dir), score: S, max: 20, level: strength(s, 14, 8) };
     return { tf, days, ts, long, short };
   }
 
@@ -420,9 +442,9 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
   ];
   const SILVER = { name: 'COMEX SILVER', tz: 'America/New_York', open: 505, close: 805, color: '#C9D3E0', closed: US, short: {} };
   // Näytettävät pörssit kohteen mukaan: COMEX vain kullalle ja hopealle
+  const ALL = [...LIST];
   function use(kind) {
-    const i = LIST.findIndex(s => s.name.startsWith('COMEX'));
-    if (kind === 'silver') LIST[i] = SILVER; else if (kind !== 'gold') LIST.splice(i, 1);
+    LIST.splice(0, LIST.length, ...ALL.filter(s => kind === 'gold' || kind === 'silver' || !s.name.startsWith('COMEX')).map(s => kind === 'silver' && s.name.startsWith('COMEX') ? SILVER : s));
   }
   // Osakkeet: kauppaa su 20 - pe 20 New Yorkin aikaa, ei pörssin pyhinä. Pyhä alkaa edellisenä iltana klo 20.
   const US_PAST = set('2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03');
@@ -520,6 +542,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
 
   // pane: price = hintakaavion päällä, muut omassa ruudussaan
   const LIST = [
+    { id: 'sts', name: 'STS SIGNALS', on: false, series: [] },        // piirretään app.js:ssä
     { id: 'ema20', name: 'EMA 20', on: false, series: [{ pane: 'price', color: '#4fc3f7', calc: c => ema(close(c), 20) }] },
     { id: 'ema50', name: 'EMA 50', on: false, series: [{ pane: 'price', color: '#ffa94d', calc: c => ema(close(c), 50) }] },
     { id: 'ema200', name: 'EMA 200', on: false, series: [{ pane: 'price', color: '#f06595', calc: c => ema(close(c), 200) }] },
@@ -539,16 +562,79 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
 
 </script>
 <script>
+// STS-indikaattori selaimessa: samat säännöt ja oletusasetukset kuin github/sts.pine. Saa vain sulkeutuneet kynttilät.
+// The ATR trend lines are based on "Super Buy & Sell Trend" by Triex:
+// https://github.com/Triex/TriexDev-SuperBuySellTrend-TradingView-Trend-Indicator
+//
+// Copyright (c) TriexDev
+//
+// Permission is hereby granted, free of charge, to any person obtaining a copy
+// of this software and associated documentation files (the "Software"), to deal
+// in the Software without restriction, including without limitation the rights
+// to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+// copies of the Software, and to permit persons to whom the Software is
+// furnished to do so, subject to the following conditions:
+//
+// - The above copyright notice and this permission notice shall be included in all
+//   copies or substantial portions of the Software.
+// - The Author is mentioned and original code is linked in a reference
+//
+// THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+// IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+// FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+// AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+// LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+// OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+// SOFTWARE.
+(function (root) {
+  'use strict';
+  const N = 10, EARLY = 0.8, SLOW = 1.6, KER = 14, KER_FAST = 7, ENTRY = 0.25, REVERSAL = 0.16;
+
+  // Palauttaa jokaiselle kynttilälle { dir, line, early, edir, ker, sig, tri }: hidas viiva, nopea viiva, trendi, BUY/SELL ja kolmio
+  function calc(c) {
+    const out = [];
+    let atr = 0, e = { t: 1 }, s = { t: 1 }, ker = 0, sigDir = 0;
+    const step = (p, k, x, prev) => {
+      const mid = (x.h + x.l) / 2, u0 = mid - k * atr, d0 = mid + k * atr, u1 = p.u ?? u0, d1 = p.d ?? d0;
+      const t = p.t === -1 && x.c > d1 ? 1 : p.t === 1 && x.c < u1 ? -1 : p.t;
+      return { t, u: prev > u1 ? Math.max(u0, u1) : u0, d: prev < d1 ? Math.min(d0, d1) : d0 };
+    };
+    const er = (i, n) => {
+      if (i < n) return 0;
+      let v = 0;
+      for (let j = i - n + 1; j <= i; j++) v += Math.abs(c[j].c - c[j - 1].c);
+      return v ? (c[i].c - c[i - n].c) / v : 0;
+    };
+    for (let i = 0; i < c.length; i++) {
+      const x = c[i], prev = i ? c[i - 1].c : x.c, tr = Math.max(x.h, prev) - Math.min(x.l, prev);
+      if (i < N) { atr += tr / N; out.push(null); continue; }
+      atr = (atr * (N - 1) + tr) / N;
+      const was = e.t;
+      e = step(e, EARLY, x, prev); s = step(s, SLOW, x, prev);
+      const slow = er(i, KER), fast = er(i, KER_FAST);
+      if (!ker) ker = slow >= ENTRY ? 1 : slow <= -ENTRY ? -1 : 0;
+      else if (ker === 1 && fast <= -REVERSAL && slow < 0) ker = -1;
+      else if (ker === -1 && fast >= REVERSAL && slow > 0) ker = 1;
+      let sig = 0;
+      if (s.t === ker && sigDir !== ker) sig = sigDir = ker;
+      out.push({ dir: s.t, line: s.t > 0 ? s.u : s.d, edir: e.t, early: e.t > 0 ? e.u : e.d, ker, sig, tri: e.t !== was && !sig && e.t === ker ? e.t : 0 });
+    }
+    return out;
+  }
+  const api = { calc };
+  if (typeof module !== 'undefined') module.exports = api; else root.STS = api;
+})(this);
+
+</script>
+<script>
 (() => {
   'use strict';
-  const A = window.ASSET, SEC = { ...Strategy.SEC, '15m': 900, '1d': 86400 };
-  Sessions.use(A.kind);
-  document.documentElement.style.setProperty('--accent', A.color);
+  const SEC = { ...Strategy.SEC, '15m': 900, '1d': 86400 }, SEARCH = !!window.SEARCH;
+  let A = window.ASSET, gen = 0;                 // gen kasvaa, kun kohde vaihtuu: vanhan kohteen myöhässä tulleet vastaukset hylätään
   // Viikonloput, päivätauko ja pyhät: näiden hintoja ei oteta mukaan kaavioon eikä trendiin. Krypto ei sulkeudu koskaan.
-  const marketClosed = A.kind === 'crypto' ? () => false : A.kind === 'stock' ? Sessions.stockClosed : t => Strategy.marketClosed(t) || Sessions.goldHoliday(t);
+  const marketClosed = t => A.kind === 'crypto' ? false : A.kind === 'stock' ? Sessions.stockClosed(t) : Strategy.marketClosed(t) || Sessions.goldHoliday(t);
   // Osakkeilla ratkaisee kynttilän keskikohta, koska pörssivuorokausi ei ala tasan klo 00 UTC
   const skip = (t, tf) => marketClosed(A.kind === 'stock' ? t + SEC[tf] / 2 : t);
-  const SYMBOL = A.symbol;
   const REST = 'https://fapi.binance.com/fapi/v1/klines';
   const WS = 'wss://fstream.binance.com/market/stream?streams=';
   const SPOT = 'wss://api.hyperliquid.xyz/ws';
@@ -562,7 +648,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     get(k, d) { try { return JSON.parse(localStorage.getItem('sts.' + k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem('sts.' + k, JSON.stringify(v)); } catch { /* yksityinen tila */ } },
   };
-  const shown = { ...Object.fromEntries(Indicators.LIST.map(x => [x.id, x.on])), ...store.get('indicators2', {}) };
+  const shown = { ...Object.fromEntries(Indicators.LIST.map(x => [x.id, x.on || (SEARCH && x.id === 'sts')])), ...store.get(SEARCH ? 'indicatorsSearch' : 'indicators2', {}) };
 
   const frames = store.get('frames', {});       // valitut aikavälit ruuduittain
 
@@ -623,8 +709,60 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     const views = [{ zOrder: () => 'normal', renderer: () => renderer }];
     return { paneViews: () => views };
   }
+  // STS: taustan trendi, ATR-viivat, BUY/SELL ja aikaiset käänteet. Lasketaan vain sulkeutuneista kynttilöistä.
+  function stsLayer(g) {
+    let key = '', v = [];
+    const draw = back => ({ draw(target) {
+      const c = data[g.tf];
+      if (!shown.sts || c.length < 30) return;
+      const n = c.at(-1).done ? c.length : c.length - 1, k = [g.tf, gen, n, c[0].t, c[n - 1].t, c[n - 1].c].join();
+      if (k !== key) { key = k; v = STS.calc(c.slice(0, n)); }
+      const ts = g.chart.timeScale(), r = ts.getVisibleLogicalRange();
+      if (!r) return;
+      target.useBitmapCoordinateSpace(({ context: x, bitmapSize, horizontalPixelRatio: hr, verticalPixelRatio: vr }) => {
+        const from = Math.max(0, Math.floor(r.from) - 1), to = Math.min(n - 1, Math.ceil(r.to) + 1), w = ts.options().barSpacing * hr;
+        const X = i => ts.logicalToCoordinate(i) * hr, Y = p => g.bars.priceToCoordinate(p - offset) * vr;
+        if (back) {
+          for (let i = from; i <= to; i++) {
+            if (!v[i]?.ker) continue;
+            let j = i; while (j < to && v[j + 1]?.ker === v[i].ker) j++;
+            x.fillStyle = v[i].ker > 0 ? '#26a69a2e' : '#ef53502e';
+            x.fillRect(X(i) - w / 2, 0, X(j) - X(i) + w, bitmapSize.height);
+            i = j;
+          }
+          return;
+        }
+        for (const [val, dir, width, up, down] of [['early', 'edir', 1, '#1f8f6f', '#b0454c'], ['line', 'dir', 2.5, '#00e676', '#ff5252']]) {
+          x.lineWidth = width * hr;
+          for (let i = from; i <= to; i++) {
+            if (!v[i]) continue;
+            const d = v[i][dir];
+            x.strokeStyle = d > 0 ? up : down; x.beginPath(); x.moveTo(X(i), Y(v[i][val]));
+            while (i < to && v[i + 1][dir] === d) { i++; x.lineTo(X(i), Y(v[i][val])); }
+            x.stroke();
+          }
+        }
+        if (w / hr < 2) return;                   // kauas loitonnettuna merkit peittäisivät kaavion
+        x.font = `bold ${12 * vr}px Arial`; x.textAlign = 'center'; x.textBaseline = 'middle';
+        for (let i = from; i <= to; i++) {
+          const z = v[i], d = z && (z.sig || z.tri);
+          if (!d) continue;
+          const px = X(i), y = Y(d > 0 ? c[i].l : c[i].h) + d * 5 * vr, a = d * 6 * vr;
+          x.fillStyle = z.sig ? d > 0 ? '#00e676' : '#ff1744' : d > 0 ? '#26a69a' : '#ef5350';
+          x.beginPath(); x.moveTo(px, y); x.lineTo(px - 5 * hr, y + a); x.lineTo(px + 5 * hr, y + a); x.fill();
+          if (!z.sig) continue;
+          const text = d > 0 ? 'BUY' : 'SELL', tw = x.measureText(text).width + 10 * hr, h = 18 * vr, top = d > 0 ? y + a : y + a - h;
+          x.fillRect(px - tw / 2, top, tw, h);
+          x.fillStyle = d > 0 ? '#06251a' : '#fff'; x.fillText(text, px, top + h / 2 + vr);
+        }
+        x.textAlign = 'start';
+      });
+    } });
+    const a = draw(true), b = draw(false), views = [{ zOrder: () => 'bottom', renderer: () => a }, { zOrder: () => 'top', renderer: () => b }];
+    return { paneViews: () => views, attached: p => { g.redraw = p.requestUpdate; } };
+  }
   const digits = n => ({ precision: n, minMove: 10 ** -n });
-  const macdDp = () => (data['1h'].at(-1)?.c || 1000) >= 1000 ? 1 : A.dp + 1;       // halvoilla kohteilla MACD on pieni luku
+  const macdDp = () => (data['1h'].at(-1)?.c || 1000) >= 1000 ? 1 : Math.min(A.dp + 1, 8);       // halvoilla kohteilla MACD on pieni luku
   // Rakentaa kaavion indikaattorit valintojen mukaan. Tyhjäksi jäänyt ruutu poistuu itsestään.
   function buildIndicators(tf) {
     const g = charts[tf], panes = { price: 0, volume: 0 };
@@ -647,6 +785,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
         g.ind.push({ api, def });
       }
     }
+    g.bars.priceScale().applyOptions({ scaleMargins: { top: shown.sts ? 0.24 : 0.2, bottom: shown.sts ? 0.24 : 0.06 } });   // tila pörssien nimille ja BUY/SELL-merkeille
     g.chart.panes().forEach((p, i) => p.setStretchFactor(i ? 25 : 70));
     fillIndicators(tf);
   }
@@ -667,7 +806,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     const tf = tfs.includes(frames[slot]) ? frames[slot] : std || tfs[0];
     const p = document.createElement('section');
     p.className = 'panel';
-    p.innerHTML = `<div class="heading"><span class="name">${A.ticker} · ${tfs.length > 1 ? tfs.map(t => `<button data-tf="${t}">${LABEL[t]}</button>`).join('') : LABEL[tf]}<small>${desc}</small></span><b class="score"></b></div><div class="votes"></div><div class="chart"></div>`;
+    p.innerHTML = `<div class="heading"><span class="name"><span class="tick">${A.ticker}</span> · ${tfs.length > 1 ? tfs.map(t => `<button data-tf="${t}">${LABEL[t]}</button>`).join('') : LABEL[tf]}<small>${desc}</small></span><b class="score"></b></div><div class="votes"></div><div class="chart"></div>`;
     $('dashboard').appendChild(p);
     const chart = LC.createChart(p.querySelector('.chart'), {
       autoSize: true,
@@ -683,10 +822,10 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     });
     const bars = chart.addSeries(LC.CandlestickSeries, { upColor: '#26a69a', downColor: '#ef5350', wickUpColor: '#26a69a', wickDownColor: '#ef5350', borderVisible: false, priceFormat: { type: 'price', ...digits(A.dp) } });
     if (tf === '1m') {
-      bars.priceScale().applyOptions({ scaleMargins: { top: 0.2, bottom: 0.06 } });   // tila pörssien nimille
       bars.attachPrimitive(sessionLines(tf, chart));
     }
-    charts[tf] = { chart, bars, ind: [], score: p.querySelector('.score'), votes: p.querySelector('.votes') };
+    charts[tf] = { tf, chart, bars, ind: [], score: p.querySelector('.score'), votes: p.querySelector('.votes') };
+    bars.attachPrimitive(stsLayer(charts[tf]));
     buildIndicators(tf);
     if (tfs.length > 1) {
       const mark = () => p.querySelectorAll('.name button').forEach(b => { b.classList.toggle('on', !!charts[b.dataset.tf]); b.setAttribute('aria-pressed', !!charts[b.dataset.tf]); });
@@ -694,7 +833,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
       p.querySelector('.name').onclick = e => {
         const next = e.target.dataset.tf, old = tfs.find(t => charts[t]);
         if (!next || next === old) return;
-        charts[next] = charts[old]; delete charts[old];
+        charts[next] = charts[old]; delete charts[old]; charts[next].tf = next;
         frames[slot] = next; store.set('frames', frames);
         mark();
         drawChart(next, true);
@@ -729,10 +868,10 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     const old = trend;
     trend = Trend.analyse(Object.fromEntries(TFS.map(tf => [tf, data[tf].filter(c => c.done).map(c => c.c)])));
     if (trend) updated = now();
-    else for (const id of ['short', 'long']) $(id).querySelector('.dir').textContent = 'NOT ENOUGH DATA';
+    for (const id of ['short', 'long']) if (!trend?.[id]) blank(id, 'NOT ENOUGH DATA');
     render();
     // Korosta kortti, kun suunta vaihtui
-    if (old && trend) for (const id of ['short', 'long']) if (old[id].dir !== trend[id].dir) { $(id).classList.add('changed'); setTimeout(() => $(id).classList.remove('changed'), 20000); }
+    if (old && trend) for (const id of ['short', 'long']) if (old[id] && trend[id] && old[id].dir !== trend[id].dir) { $(id).classList.add('changed'); setTimeout(() => $(id).classList.remove('changed'), 20000); }
   }
 
   const arrow = d => d > 0 ? '↑' : d < 0 ? '↓' : '–';
@@ -741,6 +880,12 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
   const chip = (text, d) => `<i class="${cls(d)}">${text} ${arrow(d)}</i>`;
   const share = x => `${word(x.dir)} ${(x.count + Math.abs(x.score)) / 2}/${x.count}`;
 
+  function blank(id, text) {
+    const el = $(id);
+    el.className = 'trend wait';
+    el.querySelector('.dir').textContent = text;
+    for (const q of ['time', '.prob', '.note', '.chips']) el.querySelector(q).textContent = '';
+  }
   function card(id, x, chips, note) {
     const level = x.level, el = $(id);
     el.className = `trend ${x.dir > 0 ? 'buy' : 'sell'} ${level}${el.classList.contains('changed') ? ' changed' : ''}`;
@@ -756,9 +901,10 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     renderSessions();
     if (!trend) return;
     const { tf, days, long, short } = trend;
-    card('short', short, Trend.CHARTS.map(k => chip(`${k.toUpperCase()} ${share(tf[k])}`, tf[k].dir)).join(''), short.dir !== long.dir ? ', against the long term trend' : '');
-    card('long', long, chip(`4H ${share(tf['4h'])}`, tf['4h'].dir) + chip(`1D ${share(tf['1d'])}`, tf['1d'].dir) + [20, 60, 120].map((n, i) => chip(`${n} DAYS`, days[i])).join(''));
+    card('short', short, Trend.CHARTS.map(k => chip(`${k.toUpperCase()} ${share(tf[k])}`, tf[k].dir)).join(''), long && short.dir !== long.dir ? ', against the long term trend' : '');
+    if (long) card('long', long, chip(`4H ${share(tf['4h'])}`, tf['4h'].dir) + chip(`1D ${share(tf['1d'])}`, tf['1d'].dir) + [20, 60, 120].map((n, i) => chip(`${n} DAYS`, days[i])).join(''));
     for (const k in charts) {
+      if (!tf[k]) { charts[k].score.textContent = charts[k].votes.textContent = ''; continue; }
       charts[k].score.textContent = `${share(tf[k])} ${arrow(tf[k].dir)}`;
       charts[k].score.className = 'score ' + cls(tf[k].dir);
       charts[k].votes.innerHTML = Object.entries(tf[k].votes).map(([n, d]) => `<i class="${cls(d)}">${n} <b>${d ? word(d) : 'FLAT'} ${arrow(d)}</b></i>`).join('');
@@ -780,35 +926,35 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
   }
 
   // Fear & Greed: kryptoille alternative.me, muille CNN:n osakemarkkinaluku julkisesta arkistosta. Ei vaikuta trendiin.
-  async function fngData() {
+  async function fngData(kind) {
     const get = async u => { const r = await fetch(u); if (!r.ok) throw new Error('Fear & Greed ' + r.status); return r; };
-    if (A.kind === 'crypto') {
+    if (kind === 'crypto') {
       const [b, a] = (await (await get('https://api.alternative.me/fng/?limit=2')).json()).data;
       return { v: +b.value, prev: +a.value, t: b.timestamp * 1000, src: 'alternative.me' };
     }
     const [a, b] = (await (await get('https://raw.githubusercontent.com/whit3rabbit/fear-greed-data/main/fear-greed.csv')).text()).trim().split(/\r?\n/).slice(-2).map(x => x.split(','));
     return { v: +b[1], prev: +a[1], t: Date.parse(b[0]), src: 'CNN' };
   }
-  async function fearGreed() {
-    const el = $('fng');
+  async function fearGreed(box) {
+    const q = c => box.querySelector(c), el = q('b'), needle = q('.needle');
     try {
-      const { v, prev, t, src } = await fngData();
+      const { v, prev, t, src } = await fngData(box.dataset.fng);
       if (!(v >= 0 && v <= 100)) throw new Error('Fear & Greed: ' + v);
       const name = v < 25 ? 'Extreme fear' : v < 45 ? 'Fear' : v <= 55 ? 'Neutral' : v <= 75 ? 'Greed' : 'Extreme greed';
       const old = now() - t > 6 * 864e5;
       el.textContent = Math.round(v);
-      $('needle').style.transform = `rotate(${v * 1.8 - 90}deg)`; $('needle').style.opacity = 1;
-      $('gauge').style.setProperty('--g', old ? '#8c9bb1' : v < 25 ? '#ef5350' : v < 45 ? '#ff9f43' : v <= 55 ? '#f2c94c' : v <= 75 ? '#8bd17c' : '#26a69a');
-      $('fngText').textContent = name;
-      $('fngDate').textContent = `Day before ${Math.round(prev)}. ${src}, ${new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}${old ? ', OLD' : ''}`;
-    } catch (e) { console.warn(e); el.textContent = '–'; $('needle').style.opacity = 0; $('fngText').textContent = 'not available'; $('fngDate').textContent = ''; }
+      needle.style.transform = `rotate(${v * 1.8 - 90}deg)`; needle.style.opacity = 1;
+      box.style.setProperty('--g', old ? '#8c9bb1' : v < 25 ? '#ef5350' : v < 45 ? '#ff9f43' : v <= 55 ? '#f2c94c' : v <= 75 ? '#8bd17c' : '#26a69a');
+      q('span').textContent = name;
+      q('small').textContent = `Day before ${Math.round(prev)}. ${src}, ${new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}${old ? ', OLD' : ''}`;
+    } catch (e) { console.warn(e); el.textContent = '–'; needle.style.opacity = 0; q('span').textContent = 'not available'; q('small').textContent = ''; }
   }
 
   /* ---------- Data ---------- */
   async function load(tf) {
     const step = 1500 * SEC[tf] * 1000, time = now();
     const pages = await Promise.all(Array.from({ length: tf === '1m' ? 3 : 1 }, async (_, i) => {
-      const r = await fetch(`${REST}?symbol=${SYMBOL}&interval=${tf}&limit=1500${i ? '&endTime=' + Math.round(time - i * step) : ''}`);
+      const r = await fetch(`${REST}?symbol=${A.symbol}&interval=${tf}&limit=1500${i ? '&endTime=' + Math.round(time - i * step) : ''}`);
       if (!r.ok) throw new Error('Binance ' + r.status);
       return r.json();
     }));
@@ -832,25 +978,28 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
 
   let loading = null;
   function reload() {
-    loading = loading || (async () => {
+    if (loading) return loading;
+    const g = gen, job = (async () => {
       try {
         await syncClock();
-        const all = await Promise.all(TFS.map(load));
+        const all = g === gen && await Promise.all(TFS.map(load));
+        if (g !== gen) return;
+        const fresh = !ready;
         TFS.forEach((tf, i) => { data[tf] = all[i]; });
-        drawAll();
+        for (const tf in charts) drawChart(tf, fresh);
         evaluate();
         ready = true;
-      } finally { loading = null; }
+      } finally { if (g === gen) loading = null; }
     })();
-    return loading;
+    return loading = job;
   }
 
   let ws = null, evalTimer = null;
   async function connect() {
     if (ws) { ws.onclose = ws.onmessage = null; ws.close(); }
-    const s = ws = new WebSocket(WS + TFS.map(t => `${SYMBOL.toLowerCase()}@kline_${t}`).join('/'));
+    const s = ws = new WebSocket(WS + TFS.map(t => `${A.symbol.toLowerCase()}@kline_${t}`).join('/'));
     lastMsg = Date.now();
-    s.onopen = () => reload().catch(e => { console.error(e); s.close(); });
+    s.onopen = () => { const g = gen; reload().catch(e => { console.error(e); if (g === gen) s.close(); }); };
     s.onclose = () => { if (ws === s) { ws = null; setTimeout(connect, 3000); } };
     s.onmessage = e => {
       lastMsg = Date.now();
@@ -869,6 +1018,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
   // (seuraa spot-hintaa) ja kaikki hinnat näytetään spot-tasolla.
   let spotWs = null, spotAt = 0, gapAt = 0;
   function connectSpot() {
+    if (!A.hl) return;                       // ei spot-hintaa: näytetään futuurin hinta
     const s = spotWs = new WebSocket(SPOT);
     s.onopen = () => s.send(JSON.stringify({ method: 'subscribe', subscription: { type: 'activeAssetCtx', coin: A.hl } }));
     s.onclose = () => { if (spotWs === s) setTimeout(connectSpot, 5000); };
@@ -876,6 +1026,7 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
       const m = JSON.parse(e.data), now = Date.now(), last = data['1m'].at(-1);
       const spot = m.channel === 'activeAssetCtx' ? +m.data.ctx.oraclePx : 0;
       if (!spot) return;
+      if (last && Math.abs(last.c / spot - 1) > 0.02) return;      // eri kohde tai eri sopimus samalla nimellä
       spotAt = now;
       if (!last || now - lastMsg > 3000 || now - gapAt < 2000 || marketClosed((now + skew) / 1000)) return;
       gapAt = now;
@@ -885,7 +1036,31 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     };
   }
 
+  // Vaihtaa kohteen samalla sivulla
+  function select(asset) {
+    gen++; A = window.ASSET = asset;
+    Sessions.use(A.kind);
+    document.documentElement.style.setProperty('--accent', A.color);
+    clearTimeout(evalTimer);
+    for (const tf of TFS) data[tf] = [];
+    offset = 0; gaps = []; trend = null; ready = false; loading = null; spotAt = 0; gapAt = 0;
+    $('price').textContent = '–';
+    for (const id of ['short', 'long']) blank(id, 'LOADING');
+    document.querySelectorAll('.tick').forEach(x => { x.textContent = A.ticker; });
+    for (const g of Object.values(charts)) {
+      g.bars.setData([]); g.ind.forEach(x => x.api.setData([]));
+      g.bars.applyOptions({ priceFormat: { type: 'price', ...digits(A.dp) } });
+      g.score.textContent = g.votes.textContent = '';
+    }
+    renderSessions();
+    if (spotWs) { spotWs.onclose = spotWs.onmessage = spotWs.onopen = null; spotWs.close(); spotWs = null; }
+    connect();
+    connectSpot();
+    status();
+  }
+
   function status() {
+    if (!gen) return;
     const live = ready && Date.now() - lastMsg < 15000, shut = marketClosed(now() / 1000);
     document.body.classList.toggle('offline', !live || shut);
     const c = $('conn');
@@ -901,21 +1076,22 @@ body.fullscreen #tools,body.fullscreen #bar{display:none}
     const id = e.target.dataset.id;
     if (!id) return;
     shown[id] = !shown[id];
-    store.set('indicators2', shown);
+    store.set(SEARCH ? 'indicatorsSearch' : 'indicators2', shown);
     buttons();
-    for (const tf in charts) buildIndicators(tf);
+    for (const tf in charts) { buildIndicators(tf); charts[tf].redraw?.(); }
   };
   buttons();
   $('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
   document.addEventListener('fullscreenchange', () => document.body.classList.toggle('fullscreen', !!document.fullscreenElement));
-  connect();
+  if (SEARCH) window.SCREENER = { select, store }; else select(A);
   setInterval(status, 1000);
-  setInterval(render, 30000);
-  fearGreed();
-  setInterval(fearGreed, 3600000);
+  setInterval(() => { if (gen) render(); }, 30000);
+  const gauges = () => document.querySelectorAll('.gauge').forEach(fearGreed);
+  gauges();
+  setInterval(gauges, 3600000);
   setInterval(syncClock, 600000);
-  connectSpot();
   setInterval(() => {
+    if (!spotWs) return;
     if (spotWs.readyState === 1) spotWs.send('{"method":"ping"}');
     if (Date.now() - spotAt > 90000 && spotWs.readyState === 1) spotWs.close();
   }, 30000);

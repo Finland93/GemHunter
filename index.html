@@ -27,6 +27,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px}
 .btn{display:inline-block;font-size:15px;background:#24334a;border:1px solid #40516b;padding:7px 13px;border-radius:4px}
 .btn:hover{border-color:#E8BE64}
 .btn.on{background:#E8BE64;color:#101827;border-color:#E8BE64;font-weight:bold}
+.big{margin-top:12px;font-size:17px;padding:11px 18px}
 main{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px}
 .panel{min-width:0;background:#101827;border:1px solid #25334a;border-radius:5px;overflow:hidden}
 .wide{grid-column:1/-1}
@@ -61,7 +62,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
 <header>
   <a class="logo" href="#top"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e8be64"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs><path d="M9 30h14l4 12H5zM25 30h14l4 12H21z" fill="url(#au)" stroke="#101827" stroke-width="1.5"/><path d="M17 17h14l4 12H13z" fill="url(#au)" stroke="#101827" stroke-width="1.5"/><path d="M4 15l9-6 8 4L41 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 3l9-1-3 8z" fill="#2fc4a5"/></svg><span>TRADING TOOLS <i>- STS</i></span></a>
   <nav>
-    <a class="btn on" href="#dashboards">SCREENERS</a>
+    <a class="btn on" href="screener-dashboard.html">SEARCH ANY SYMBOL</a>
+    <a class="btn" href="#dashboards">SCREENERS</a>
     <a class="btn" href="#sts">STS INDICATOR</a>
     <a class="btn" href="#install">INSTALL</a>
     <a class="btn" href="#legacy">LEGACY</a>
@@ -72,6 +74,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;pa
   <section class="panel wide"><div class="body">
     <h1>Live trend screeners and TradingView indicators</h1>
     <p style="margin:0">See the short and long term trend, live price and four charts of a market on one page. Free, no account needed.</p>
+    <a class="btn on big" href="screener-dashboard.html">🔍 SEARCH ANY SYMBOL: crypto, US stocks and commodities, with STS signals on the charts</a>
   </div></section>
 
   <section class="panel wide" id="dashboards"><h2>CRYPTO <small>6 live screeners</small></h2><div class="markets"><a class="market" style="--c:#F7931A" href="screeners/btc-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#F7931A"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">₿</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>BITCOIN</b><span>BTCUSD</span></div><i>↗</i></a>
