@@ -2,1099 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d16">
-<meta name="description" content="STS Trading Tools — TradingView Pine Script indicators, trend detection and multi-timeframe trading dashboards.">
-<title>STS Trading Tools | Trading Intelligence</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="17 live trend screeners for gold, silver, crypto and stocks, and free TradingView Pine Script indicators.">
+<title>STS Trading Tools | Live Trend Screeners and TradingView Indicators</title>
+<link rel="canonical" href="https://finland93.github.io/GemHunter/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23101827'/%3E%3Cpath d='M7 34l11-12 8 6L40 11' fill='none' stroke='%232fc4a5' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="STS Trading Tools">
+<meta property="og:description" content="17 live trend screeners for gold, silver, crypto and stocks, and free TradingView indicators.">
+<meta property="og:url" content="https://finland93.github.io/GemHunter/">
+<meta property="og:image" content="https://finland93.github.io/GemHunter/assets/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{
---bg:#080d16;
---surface:#101827;
---surface2:#142033;
---border:#263449;
---text:#edf2f8;
---muted:#8796aa;
---accent:#69adf0;
---green:#42c58a;
---gold:#d8b46b;
-}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-font-size:14px;line-height:1.6;
-}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:#080d16;color:#fff;font-family:Arial,sans-serif;font-size:16px;line-height:1.5}
 a{color:inherit;text-decoration:none}
-.container{width:min(1200px,calc(100% - 44px));margin:auto}
-
-/* NAVIGATION */
-header{
-height:68px;background:rgba(8,13,22,.96);
-border-bottom:1px solid var(--border);
-position:sticky;top:0;z-index:100;
-backdrop-filter:blur(16px);
-}
-.nav{
-height:100%;display:flex;align-items:center;
-justify-content:space-between;gap:20px;
-}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-icon{
-width:38px;height:38px;border:1px solid #40516b;
-border-radius:8px;display:grid;place-items:center;
-color:var(--accent);font-weight:900;font-size:20px;
-background:#111e30;
-}
-.brand-name{font-weight:850;letter-spacing:1.5px;font-size:13px}
-.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1.7px}
-.navlinks{display:flex;gap:24px;color:var(--muted);font-size:11px}
-.navlinks a{transition:.2s}
-.navlinks a:hover{color:white}
-
-/* HERO */
-.hero{
-padding:105px 0 85px;
-border-bottom:1px solid var(--border);
-background:
-radial-gradient(ellipse at 75% 15%,rgba(55,112,173,.19),transparent 50%),
-radial-gradient(ellipse at 10% 85%,rgba(41,137,111,.08),transparent 45%);
-}
-.eyebrow{
-display:inline-flex;align-items:center;gap:9px;
-color:var(--green);font-size:10px;font-weight:850;letter-spacing:2px;
-}
-.dot{
-width:7px;height:7px;border-radius:50%;
-background:var(--green);box-shadow:0 0 12px var(--green);
-}
-h1{
-font-size:clamp(39px,7vw,76px);
-line-height:1.04;letter-spacing:-3.5px;
-margin:23px 0 20px;font-weight:900;
-}
-h1 span{color:var(--accent)}
-.hero-desc{
-max-width:680px;color:#a6b3c5;
-font-size:15px;line-height:1.9;
-}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.btn{
-display:inline-flex;align-items:center;justify-content:center;gap:9px;
-padding:12px 19px;border-radius:5px;font-size:11px;
-font-weight:800;letter-spacing:.35px;
-border:1px solid var(--border);transition:.2s;
-}
-.btn-primary{background:#dcecff;color:#101827;border-color:#dcecff}
-.btn-primary:hover{background:white;transform:translateY(-2px)}
-.btn-secondary{background:var(--surface);color:white}
-.btn-secondary:hover{border-color:var(--accent)}
-.stats{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:15px;margin-top:55px;max-width:600px;
-}
-.stat{border-left:2px solid #40516b;padding-left:15px}
-.stat strong{font-size:27px;display:block;letter-spacing:-1px}
-.stat span{font-size:9px;color:var(--muted);letter-spacing:1.2px}
-
-/* SECTIONS */
-section{padding:76px 0;border-bottom:1px solid var(--border)}
-.section-head{
-display:flex;align-items:end;justify-content:space-between;
-gap:22px;margin-bottom:30px;
-}
-.section-label{
-color:var(--accent);font-size:10px;font-weight:850;letter-spacing:2px;
-}
-h2{font-size:29px;letter-spacing:-.8px;margin:7px 0 0}
-.section-desc{color:var(--muted);font-size:12px;max-width:470px;line-height:1.8}
-
-/* STS */
-.sts-card{
-background:linear-gradient(125deg,#14243a,#101827 68%);
-border:1px solid #344d6b;border-radius:9px;padding:30px;
-position:relative;overflow:hidden;
-}
-.sts-card:before{
-content:"";position:absolute;right:-100px;top:-150px;
-width:350px;height:350px;border-radius:50%;
-border:1px solid rgba(105,173,240,.10);
-box-shadow:0 0 0 35px rgba(105,173,240,.025),0 0 0 70px rgba(105,173,240,.02);
-pointer-events:none;
-}
-.sts-top{
-display:flex;justify-content:space-between;
-gap:20px;align-items:start;position:relative;
-}
-.sts-name{font-size:31px;font-weight:900;letter-spacing:-1px}
-.sts-name span{color:var(--accent)}
-.sts-full{color:#a7b6c8;margin-top:3px;font-size:13px}
-.recommended{
-color:var(--green);font-size:9px;font-weight:850;
-letter-spacing:1px;border:1px solid #28674e;
-padding:7px 11px;border-radius:4px;white-space:nowrap;
-}
-.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:21px}
-.tag{
-padding:5px 9px;border-radius:4px;background:#20334a;
-border:1px solid #344b67;color:#bcd3ec;
-font-size:9px;font-weight:800;letter-spacing:.5px;
-}
-.features{
-display:grid;grid-template-columns:repeat(3,1fr);
-gap:12px;margin-top:30px;position:relative;
-}
-.feature{
-background:rgba(8,13,22,.52);
-border:1px solid #293d55;border-radius:6px;padding:18px;
-}
-.feature-icon{font-size:19px;margin-bottom:10px;color:var(--accent)}
-.feature strong{display:block;font-size:12px;margin-bottom:5px}
-.feature p{font-size:11px;color:var(--muted);margin:0;line-height:1.7}
-.sts-footer{
-display:flex;align-items:center;gap:17px;
-margin-top:27px;flex-wrap:wrap;position:relative;
-}
-.source-link{color:#b8d7fa;font-size:11px;font-weight:800}
-.source-link:hover{color:white}
-
-/* INSTALLATION */
-.install-grid{
-display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
-}
-.install-step{
-background:var(--surface);border:1px solid var(--border);
-border-radius:6px;padding:17px;
-}
-.step-number{
-color:var(--accent);font-size:20px;font-weight:900;
-margin-bottom:10px;
-}
-.install-step strong{font-size:12px;display:block}
-.install-step p{
-font-size:10px;color:var(--muted);line-height:1.7;margin:6px 0 0;
-}
-.install-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.install-note{
-margin-top:18px;padding:15px 17px;
-background:#0d1725;border:1px solid var(--border);
-border-radius:5px;color:var(--muted);font-size:11px;
-}
-@media(max-width:650px){
-.navlinks{
-gap:10px;
-font-size:9px;
-flex-wrap:wrap;
-justify-content:flex-end;
-}
-.brand-sub{display:none}
-.brand-name{font-size:10px}
-header{height:auto;min-height:68px}
-.nav{padding:10px 0}
-}
+a:focus-visible{outline:2px solid #E8BE64;outline-offset:2px}
+header{position:sticky;top:0;z-index:2;min-height:54px;background:#101827;display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:5px 16px;border-bottom:1px solid #263449}
+.logo{display:flex;align-items:center;gap:11px;font-size:21px;color:#E8BE64;font-weight:bold;letter-spacing:1.5px}
+.logo i{font-style:normal;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+.btn{display:inline-block;font-size:15px;background:#24334a;border:1px solid #40516b;padding:7px 13px;border-radius:4px}
+.btn:hover{border-color:#E8BE64}
+.btn.on{background:#E8BE64;color:#101827;border-color:#E8BE64;font-weight:bold}
+main{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px}
+.panel{min-width:0;background:#101827;border:1px solid #25334a;border-radius:5px;overflow:hidden}
+.wide{grid-column:1/-1}
+h2{margin:0;min-height:38px;background:#111d2d;color:#E8BE64;padding:7px 12px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+h2 small{font-size:14px;font-weight:normal;color:#8c9bb1;text-align:right}
+.body{padding:12px}
+.body p{margin:0 0 12px;color:#c3cede}
+.body b{color:#fff}
+h1{margin:0 0 6px;font-size:30px;line-height:1.2}
+.markets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:5px;padding:5px}
+.market{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#000;border:1px solid #25334a;border-left:4px solid var(--c);border-radius:4px;min-width:0}
+.market:hover{background:#1b273a;border-color:var(--c)}
+.market svg{flex-shrink:0}
+.market b{display:block;font-size:17px;color:var(--c)}
+.market span{font-size:14px;color:#b7c3d4}
+.market i{margin-left:auto;font-style:normal;color:#8c9bb1;font-size:20px}
+ul,ol{margin:0 0 14px;padding-left:22px;color:#c3cede}
+li{margin-bottom:5px}
+.key{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;margin:0 0 14px;color:#c3cede}
+.key dt{font-weight:bold;color:#fff;display:flex;gap:8px;align-items:flex-start;max-width:165px}
+.key dt i{flex:0 0 16px;height:16px;border-radius:3px;margin-top:4px}
+.key dt i.line{height:4px;margin-top:10px}
+.key dt i.dot{border-radius:50%}
+.key dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding:12px 16px;border-top:1px solid #25334a;background:#0c1422;color:#a9b6c9;font-size:14px}
+@media(max-width:800px){main{grid-template-columns:1fr}h1{font-size:25px}.markets{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){.markets{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="container nav">
-<a href="#" class="brand">
-<div class="brand-icon">S</div>
-<div>
-<div class="brand-name">STS TRADING TOOLS</div>
-<div class="brand-sub">MARKET INTELLIGENCE</div>
-</div>
-</a>
-<nav class="navlinks">
-<a href="#sts">STS</a>
-<a href="#install">INSTALL</a>
-<a href="#dashboards">DASHBOARDS</a>
-<a href="#legacy">LEGACY</a>
-<a href="#about">ABOUT</a>
-</nav>
-</div>
+  <a class="logo" href="#top"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><defs><linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e8be64"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs><path d="M9 30h14l4 12H5zM25 30h14l4 12H21z" fill="url(#au)" stroke="#101827" stroke-width="1.5"/><path d="M17 17h14l4 12H13z" fill="url(#au)" stroke="#101827" stroke-width="1.5"/><path d="M4 15l9-6 8 4L41 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 3l9-1-3 8z" fill="#2fc4a5"/></svg><span>TRADING TOOLS <i>- STS</i></span></a>
+  <nav>
+    <a class="btn on" href="#dashboards">SCREENERS</a>
+    <a class="btn" href="#sts">STS INDICATOR</a>
+    <a class="btn" href="#install">INSTALL</a>
+    <a class="btn" href="#legacy">LEGACY</a>
+    <a class="btn" href="https://github.com/Finland93/GemHunter" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+  </nav>
 </header>
-
-<main>
-
-<!-- HERO -->
-<div class="hero">
-<div class="container">
-<div class="eyebrow"><span class="dot"></span> INDEPENDENT TRADING TOOLS</div>
-
-<h1>READ THE TREND.<br><span>TRADE WITH CLARITY.</span></h1>
-
-<p class="hero-desc">
-A collection of independent TradingView Pine Script indicators
-and multi-timeframe market dashboards, developed for trend detection,
-scalping, momentum analysis and active market monitoring.
-</p>
-
-<div class="hero-actions">
-<a href="#sts" class="btn btn-primary">EXPLORE STS ↗</a>
-<a href="#dashboards" class="btn btn-secondary">OPEN DASHBOARDS ↓</a>
-</div>
-
-<div class="stats">
-<div class="stat">
-<strong>01</strong>
-<span>PRIMARY INDICATOR</span>
-</div>
-<div class="stat">
-<strong>17</strong>
-<span>MARKET DASHBOARDS</span>
-</div>
-<div class="stat">
-<strong>04</strong>
-<span>CHART TIMEFRAMES</span>
-</div>
-</div>
-</div>
-</div>
-
-<!-- STS -->
-<section id="sts">
-<div class="container">
-
-<div class="section-head">
-<div>
-<div class="section-label">01 / PRIMARY INDICATOR</div>
-<h2>Scalping Trend & Sessions</h2>
-</div>
-<div class="section-desc">
-The recommended standalone Pine Script v6 indicator.
-Trend detection, ATR signals and global trading sessions in one tool.
-</div>
-</div>
-
-<div class="sts-card">
-
-<div class="sts-top">
-<div>
-<div class="sts-name">STS <span>v6</span></div>
-<div class="sts-full">Scalping Trend & Sessions</div>
-</div>
-<div class="recommended">★ RECOMMENDED INDICATOR</div>
-</div>
-
-<div class="tags">
-<span class="tag">PINE SCRIPT v6</span>
-<span class="tag">STANDALONE</span>
-<span class="tag">DUAL ATR</span>
-<span class="tag">KER DETECTION</span>
-<span class="tag">GLOBAL SESSIONS</span>
-<span class="tag">AUTOMATIC DST</span>
-</div>
-
-<div class="features">
-
-<div class="feature">
-<div class="feature-icon">↗</div>
-<strong>Dual ATR Buy / Sell Signals</strong>
-<p>Initial directional signals using ATR 0.8 and confirmed directional signals using ATR 1.6.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">◈</div>
-<strong>Dual KER Trend Detection</strong>
-<p>Kaufman Efficiency Ratio with two lookbacks for directional trend identification and faster reversal detection.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">◉</div>
-<strong>Trend Background</strong>
-<p>Visual bullish and bearish market regimes with persistent trend states.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">🌐</div>
-<strong>Global Trading Sessions</strong>
-<p>Tokyo, London, New York FX and US stock market session monitoring.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">◷</div>
-<strong>Automatic DST Handling</strong>
-<p>Timezone-aware session calculations that automatically account for daylight saving time.</p>
-</div>
-
-<div class="feature">
-<div class="feature-icon">▤</div>
-<strong>Live Market Tables</strong>
-<p>Current trend status, active market session and session event visualization.</p>
-</div>
-
-</div>
-
-<div class="sts-footer">
-<a class="btn btn-primary"
-href="https://github.com/Finland93/GemHunter/blob/main/sts.pine"
-target="_blank" rel="noopener noreferrer">
-VIEW STS SOURCE ON GITHUB ↗
-</a>
-
-<a class="source-link"
-href="https://www.tradingview.com/chart/"
-target="_blank" rel="noopener noreferrer">
-OPEN TRADINGVIEW ↗
-</a>
-</div>
-
-</div>
-</div>
-</section>
-<!-- INSTALLATION GUIDE -->
-<section id="install">
-<div class="container">
-
-<div class="section-head">
-<div>
-<div class="section-label">01.1 / INSTALLATION GUIDE</div>
-<h2>How to Install STS</h2>
-</div>
-<div class="section-desc">
-Install the indicator directly from its GitHub source into TradingView.
-The source code opens in your browser.
-</div>
-</div>
-
-<div class="install-grid">
-
-<div class="install-step">
-<div class="step-number">01</div>
-<strong>Open GitHub Source</strong>
-<p>Open the STS Pine Script source directly in your browser.</p>
-</div>
-
-<div class="install-step">
-<div class="step-number">02</div>
-<strong>Copy the Script</strong>
-<p>Use GitHub's copy button or select and copy the complete source code.</p>
-</div>
-
-<div class="install-step">
-<div class="step-number">03</div>
-<strong>Open TradingView</strong>
-<p>Open TradingView and navigate to your preferred market chart.</p>
-</div>
-
-<div class="install-step">
-<div class="step-number">04</div>
-<strong>Open Pine Editor</strong>
-<p>Open Pine Editor from the bottom panel of the TradingView chart.</p>
-</div>
-
-<div class="install-step">
-<div class="step-number">05</div>
-<strong>Add to Chart</strong>
-<p>Paste the source code, click Add to chart and save your indicator.</p>
-</div>
-
-</div>
-
-<div class="install-actions">
-<a class="btn btn-primary"
-href="https://github.com/Finland93/GemHunter/blob/main/sts.pine"
-target="_blank" rel="noopener noreferrer">
-OPEN STS SOURCE CODE ↗
-</a>
-
-<a class="btn btn-secondary"
-href="https://www.tradingview.com/chart/"
-target="_blank" rel="noopener noreferrer">
-OPEN TRADINGVIEW ↗
-</a>
-</div>
-
-<div class="install-note">
-<strong style="color:#dcecff">Important:</strong>
-STS is a standalone indicator. GemHunter and MACD Integration
-are not required to install or use STS.
-</div>
-
-</div>
-</section>
-
-
-<!-- DASHBOARDS -->
-<section id="dashboards">
-<div class="container">
-
-<div class="section-head">
-<div>
-<div class="section-label">02 / MARKET MONITORING</div>
-<h2>Trading Dashboards</h2>
-</div>
-<div class="section-desc">
-Dedicated market dashboards featuring four chart intervals,
-consistent dark styling and RSI analysis.
-</div>
-</div>
-
-<style>
-.dash-groups{
-display:grid;grid-template-columns:1fr 1fr;gap:17px;
-}
-.dash-group{
-background:var(--surface);border:1px solid var(--border);
-border-radius:8px;padding:20px;
-}
-.group-title{
-display:flex;align-items:center;justify-content:space-between;
-padding-bottom:14px;border-bottom:1px solid var(--border);
-margin-bottom:13px;
-}
-.group-title strong{
-font-size:12px;letter-spacing:.8px;
-}
-.group-count{
-font-size:9px;color:var(--muted);letter-spacing:1px;
-}
-.market-list{
-display:grid;grid-template-columns:1fr 1fr;gap:8px;
-}
-.market{
-display:flex;align-items:center;justify-content:space-between;
-gap:8px;padding:11px 12px;
-border:1px solid #29374a;border-radius:5px;
-background:#0c1421;transition:.18s;min-width:0;
-}
-.market:hover{
-border-color:var(--accent);
-background:#15243a;transform:translateY(-1px);
-}
-.market-info{
-display:flex;flex-direction:column;min-width:0;
-}
-.market-symbol{
-font-weight:850;font-size:12px;letter-spacing:.5px;
-}
-.market-name{
-font-size:9px;color:var(--muted);
-overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.market-arrow{color:#7089a7;font-size:15px;flex-shrink:0}
-.market:hover .market-arrow{color:var(--accent)}
-.market-summary{
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;margin-top:18px;padding:15px;
-background:#0c1421;border:1px solid var(--border);
-border-radius:5px;color:var(--muted);font-size:10px;
-}
-.market-summary strong{
-color:var(--green);font-size:10px;letter-spacing:.5px;
-}
-.dashboard-note{
-margin-top:16px;padding:14px 16px;
-background:#0d1725;border:1px solid var(--border);
-border-radius:5px;font-size:11px;color:var(--muted);
-}
-.legacy-grid{
-display:grid;grid-template-columns:1fr 1fr;gap:15px;
-}
-.legacy-card{
-background:var(--surface);border:1px solid var(--border);
-border-radius:7px;padding:23px;
-}
-.legacy-label{
-color:var(--gold);font-size:9px;font-weight:850;
-letter-spacing:1.5px;
-}
-.legacy-card h3{
-font-size:21px;margin:10px 0 7px;
-}
-.legacy-card p{
-color:var(--muted);font-size:11px;
-line-height:1.8;min-height:75px;
-}
-.legacy-card ul{
-padding-left:17px;color:#a9b7c8;
-font-size:11px;line-height:2.1;
-}
-.legacy-card .source-link{
-display:inline-block;margin-top:12px;
-}
-.legacy-status{
-display:inline-block;padding:5px 8px;
-border:1px solid #705b36;color:var(--gold);
-border-radius:3px;font-size:9px;font-weight:800;
-letter-spacing:.8px;
-}
-@media(max-width:750px){
-.dash-groups{grid-template-columns:1fr}
-.legacy-grid{grid-template-columns:1fr}
-.install-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:480px){
-.market-list{grid-template-columns:1fr 1fr}
-.install-grid{grid-template-columns:1fr}
-.market-summary{align-items:flex-start;flex-direction:column}
-}
-</style>
-
-
-<div class="dash-groups">
-
-<!-- CRYPTO -->
-<div class="dash-group">
-
-<div class="group-title">
-<strong>CRYPTO MARKETS</strong>
-<span class="group-count">06 DASHBOARDS</span>
-</div>
-
-<div class="market-list">
-
-<a class="market"
-href="screeners/btc-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">BTC</span>
-<span class="market-name">Bitcoin</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/eth-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">ETH</span>
-<span class="market-name">Ethereum</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/sol-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">SOL</span>
-<span class="market-name">Solana</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/xrp-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">XRP</span>
-<span class="market-name">XRP</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/bnb-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">BNB</span>
-<span class="market-name">BNB</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/hype-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">HYPE</span>
-<span class="market-name">Hyperliquid</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-</div>
-</div>
-
-
-<!-- PRECIOUS METALS -->
-<div class="dash-group">
-
-<div class="group-title">
-<strong>PRECIOUS METALS</strong>
-<span class="group-count">02 DASHBOARDS</span>
-</div>
-
-<div class="market-list">
-
-<a class="market"
-href="screeners/xauusd-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">XAUUSD</span>
-<span class="market-name">Gold</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/xagusd-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">XAGUSD</span>
-<span class="market-name">Silver</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-</div>
-</div>
-
-
-<!-- STOCKS -->
-<div class="dash-group" style="grid-column:1/-1">
-
-<div class="group-title">
-<strong>STOCK MARKETS</strong>
-<span class="group-count">09 DASHBOARDS</span>
-</div>
-
-<div class="market-list">
-
-<a class="market"
-href="screeners/nvda-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">NVDA</span>
-<span class="market-name">NVIDIA</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/tsla-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">TSLA</span>
-<span class="market-name">Tesla</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/pltr-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">PLTR</span>
-<span class="market-name">Palantir</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/amd-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">AMD</span>
-<span class="market-name">Advanced Micro Devices</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/hood-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">HOOD</span>
-<span class="market-name">Robinhood Markets</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/avgo-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">AVGO</span>
-<span class="market-name">Broadcom</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/mu-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">MU</span>
-<span class="market-name">Micron Technology</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/rklb-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">RKLB</span>
-<span class="market-name">Rocket Lab</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-<a class="market"
-href="screeners/mstr-dashboard.html"
-target="_blank" rel="noopener noreferrer">
-<span class="market-info">
-<span class="market-symbol">MSTR</span>
-<span class="market-name">Strategy</span>
-</span>
-<span class="market-arrow">↗</span>
-</a>
-
-</div>
-</div>
-
-</div>
-
-<div class="market-summary">
-<span>CHART TIMEFRAMES: 1 MIN · 5 MIN · 30 MIN · 1 HOUR</span>
-<strong>17 MARKET DASHBOARDS</strong>
-</div>
-
-<div class="dashboard-note">
-Every dashboard opens in a separate browser tab. Your main STS Trading Tools page remains open.
-</div>
-
-</div>
-</section>
-
-
-<!-- LEGACY INDICATORS -->
-<section id="legacy">
-<div class="container">
-
-<div class="section-head">
-<div>
-<div class="section-label">03 / PREVIOUS GENERATION</div>
-<h2>Legacy Indicators</h2>
-</div>
-<div class="section-desc">
-Earlier-generation indicators retained for existing users,
-historical reference and alternative market analysis.
-</div>
-</div>
-
-<div class="legacy-grid">
-
-<div class="legacy-card">
-
-<div class="legacy-label">LEGACY INDICATOR · V4</div>
-<h3>GemHunter</h3>
-
-<p>
-A multi-factor market regime detection indicator combining
-EMA alignment, MACD momentum, RSI strength and optional
-ADX/DMI trend filtering with higher-timeframe confirmation.
-</p>
-
-<ul>
-<li>Bullish / Bearish / Neutral market regimes</li>
-<li>EMA, MACD and RSI trend engine</li>
-<li>Optional ADX and DMI strength filter</li>
-<li>Higher-timeframe confirmation</li>
-<li>Pivot-based support and resistance zones</li>
-<li>Trend duration statistics and alerts</li>
-</ul>
-
-<div class="legacy-status">LEGACY · RETAINED</div>
-
-<br>
-
-<a class="source-link"
-href="https://github.com/Finland93/GemHunter/blob/main/GemHunter/gemhunter.pine"
-target="_blank" rel="noopener noreferrer">
-VIEW GEMHUNTER SOURCE ON GITHUB ↗
-</a>
-
-</div>
-
-
-<div class="legacy-card">
-
-<div class="legacy-label">LEGACY COMPANION · MACD+</div>
-<h3>MACD Integration</h3>
-
-<p>
-A separate momentum oscillator originally designed
-as a companion to GemHunter, adding multi-timeframe
-confirmation, momentum visualization and divergence detection.
-</p>
-
-<ul>
-<li>Selectable smoothing algorithms</li>
-<li>Volume-aware MACD option</li>
-<li>Multi-timeframe confirmation</li>
-<li>Four-colour momentum histogram</li>
-<li>Bullish and bearish divergence detection</li>
-<li>Dedicated momentum alerts</li>
-</ul>
-
-<div class="legacy-status">LEGACY · RETAINED</div>
-
-<br>
-
-<a class="source-link"
-href="https://github.com/Finland93/GemHunter/blob/main/GemHunter/MACD-integration.pine"
-target="_blank" rel="noopener noreferrer">
-VIEW MACD+ SOURCE ON GITHUB ↗
-</a>
-
-</div>
-
-</div>
-
-<div class="install-note" style="margin-top:20px">
-<strong style="color:#dcecff">Development status:</strong>
-STS is the recommended primary indicator. GemHunter and
-MACD Integration are earlier-generation tools and are not
-required for STS installation or operation.
-</div>
-
-</div>
-</section>
-<!-- ABOUT / PLATFORM -->
-<section id="about">
-<div class="container">
-
-<div class="section-head">
-<div>
-<div class="section-label">04 / PLATFORM ARCHITECTURE</div>
-<h2>One Trading Toolkit</h2>
-</div>
-<div class="section-desc">
-A unified collection of independent indicators and market dashboards
-designed to support structured technical market analysis.
-</div>
-</div>
-
-<style>
-.architecture{
-display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
-}
-.architecture-card{
-background:var(--surface);
-border:1px solid var(--border);
-padding:23px;border-radius:6px;
-transition:.2s;
-}
-.architecture-card:hover{
-border-color:var(--accent);
-transform:translateY(-2px);
-}
-.architecture-icon{
-font-size:24px;color:var(--accent);
-margin-bottom:13px;
-}
-.architecture-card h3{
-font-size:13px;margin:0 0 7px;
-}
-.architecture-card p{
-font-size:11px;color:var(--muted);
-margin:0;line-height:1.8;
-}
-.workflow{
-display:flex;align-items:center;
-justify-content:center;flex-wrap:wrap;
-gap:10px;margin-top:30px;
-color:var(--muted);
-font-size:10px;font-weight:800;letter-spacing:.7px;
-}
-.workflow span{
-padding:12px 16px;
-border:1px solid var(--border);
-background:var(--surface);border-radius:4px;
-}
-.workflow b{color:var(--accent);font-size:16px}
-.repo-card{
-margin-top:30px;
-background:linear-gradient(120deg,#14243a,#101827);
-border:1px solid #344d6b;
-border-radius:7px;padding:27px;
-display:flex;justify-content:space-between;
-align-items:center;gap:20px;flex-wrap:wrap;
-}
-.repo-card h3{margin:0 0 6px;font-size:18px}
-.repo-card p{
-margin:0;color:var(--muted);font-size:11px;
-}
-.repo-link{
-display:inline-flex;align-items:center;
-justify-content:center;
-padding:12px 18px;border-radius:4px;
-background:#dcecff;color:#101827;
-font-size:10px;font-weight:850;
-letter-spacing:.5px;transition:.2s;
-}
-.repo-link:hover{
-background:white;transform:translateY(-2px);
-}
-.footer{
-padding:38px 0;color:var(--muted);
-font-size:10px;
-}
-.footer-inner{
-display:flex;justify-content:space-between;
-align-items:center;gap:20px;flex-wrap:wrap;
-}
-.footer-brand{
-color:#d2dbe7;font-weight:850;
-letter-spacing:1.2px;font-size:12px;
-}
-.footer-links{
-display:flex;gap:18px;flex-wrap:wrap;
-}
-.footer-links a:hover{color:white}
-.footer-bottom{
-margin-top:23px;padding-top:17px;
-border-top:1px solid var(--border);
-display:flex;justify-content:space-between;
-gap:12px;flex-wrap:wrap;
-}
-@media(max-width:750px){
-.architecture{grid-template-columns:1fr 1fr}
-}
-@media(max-width:480px){
-.architecture{grid-template-columns:1fr}
-.repo-card{align-items:flex-start}
-.workflow{gap:7px}
-.workflow span{padding:9px 10px;font-size:9px}
-}
-</style>
-
-<div class="architecture">
-
-<div class="architecture-card">
-<div class="architecture-icon">◈</div>
-<h3>Trend Detection</h3>
-<p>
-ATR-based directional signals and Kaufman Efficiency Ratio
-trend analysis for identifying directional market conditions,
-trend changes and market structure.
-</p>
-</div>
-
-<div class="architecture-card">
-<div class="architecture-icon">▦</div>
-<h3>Multi-Timeframe Analysis</h3>
-<p>
-Dedicated dashboards with four chart intervals:
-1-minute, 5-minute, 30-minute and 1-hour.
-Designed for different stages of market analysis.
-</p>
-</div>
-
-<div class="architecture-card">
-<div class="architecture-icon">◷</div>
-<h3>Global Market Sessions</h3>
-<p>
-Timezone-aware session monitoring covering Tokyo,
-London, New York FX and regular US stock market hours,
-including automatic daylight saving adjustments.
-</p>
-</div>
-
-<div class="architecture-card">
-<div class="architecture-icon">⌁</div>
-<h3>Momentum Analysis</h3>
-<p>
-Momentum tools and technical indicators for evaluating
-directional strength, market momentum and potential
-changes in market conditions.
-</p>
-</div>
-
-<div class="architecture-card">
-<div class="architecture-icon">◎</div>
-<h3>Market Monitoring</h3>
-<p>
-Separate chart workspaces for cryptocurrencies,
-precious metals and actively traded technology stocks.
-</p>
-</div>
-
-<div class="architecture-card">
-<div class="architecture-icon">⌘</div>
-<h3>Independent Architecture</h3>
-<p>
-Standalone Pine Script indicators and independent
-HTML dashboards, accessible directly from the repository
-without requiring additional companion scripts.
-</p>
-</div>
-
-</div>
-
-<div class="workflow">
-<span>MARKET DATA</span>
-<b>→</b>
-<span>CHART ANALYSIS</span>
-<b>→</b>
-<span>STS TREND CONTEXT</span>
-<b>→</b>
-<span>TRADER DECISION</span>
-</div>
-
-<div class="repo-card">
-<div>
-<h3>Explore the source code</h3>
-<p>
-Access Pine Script indicators, documentation and all dashboard files
-directly from the GitHub repository.
-</p>
-</div>
-
-<a class="repo-link"
-href="https://github.com/Finland93/GemHunter"
-target="_blank"
-rel="noopener noreferrer">
-VIEW GITHUB REPOSITORY ↗
-</a>
-</div>
-
-</div>
-</section>
-
-
-<!-- FOOTER -->
-<footer class="footer">
-<div class="container">
-
-<div class="footer-inner">
-
-<div>
-<div class="footer-brand">STS TRADING TOOLS</div>
-<div>Independent TradingView indicators and market dashboards.</div>
-</div>
-
-<div class="footer-links">
-<a href="#sts">STS</a>
-<a href="#install">Installation</a>
-<a href="#dashboards">Dashboards</a>
-<a href="#legacy">Legacy</a>
-<a href="#about">About</a>
-<a href="https://github.com/Finland93/GemHunter"
-target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<span>
-Pine Script v6 · TradingView Integration · Independent Development
-</span>
-<span>
-Educational tools only. Not financial advice. Trading involves risk.
-</span>
-</div>
-
-</div>
-</footer>
-
+<main id="top">
+  <section class="panel wide"><div class="body">
+    <h1>Live trend screeners and TradingView indicators</h1>
+    <p style="margin:0">See the short and long term trend, live price and four charts of a market on one page. Free, no account needed.</p>
+  </div></section>
+
+  <section class="panel wide" id="dashboards"><h2>CRYPTO <small>6 live screeners</small></h2><div class="markets"><a class="market" style="--c:#F7931A" href="screeners/btc-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#F7931A"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">₿</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>BITCOIN</b><span>BTCUSD</span></div><i>↗</i></a>
+<a class="market" style="--c:#8299FF" href="screeners/eth-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#8299FF"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">Ξ</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>ETHEREUM</b><span>ETHUSD</span></div><i>↗</i></a>
+<a class="market" style="--c:#BBA4FF" href="screeners/sol-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#BBA4FF"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">S</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>SOLANA</b><span>SOLUSD</span></div><i>↗</i></a>
+<a class="market" style="--c:#9FC3E8" href="screeners/xrp-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#9FC3E8"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">X</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>XRP</b><span>XRPUSD</span></div><i>↗</i></a>
+<a class="market" style="--c:#F3BA2F" href="screeners/bnb-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#F3BA2F"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">B</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>BNB</b><span>BNBUSD</span></div><i>↗</i></a>
+<a class="market" style="--c:#7FE5CF" href="screeners/hype-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="27" r="19" fill="#7FE5CF"/><text x="24" y="36" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="25" letter-spacing="0" fill="#101827">H</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>HYPE</b><span>HYPEUSD</span></div><i>↗</i></a></div></section>
+  <section class="panel wide"><h2>PRECIOUS METALS <small>2 live screeners</small></h2><div class="markets"><a class="market" style="--c:#E8BE64" href="screeners/xauusd-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><defs><linearGradient id="au-xauusd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".5" stop-color="#e8be64"/><stop offset="1" stop-color="#a87a22"/></linearGradient></defs><path d="M9 30h14l4 12H5zM25 30h14l4 12H21z" fill="url(#au-xauusd)" stroke="#101827" stroke-width="1.5"/><path d="M17 17h14l4 12H13z" fill="url(#au-xauusd)" stroke="#101827" stroke-width="1.5"/><path d="M4 15l9-6 8 4L41 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 3l9-1-3 8z" fill="#2fc4a5"/></svg><div><b>GOLD</b><span>XAUUSD</span></div><i>↗</i></a>
+<a class="market" style="--c:#C9D3E0" href="screeners/xagusd-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><defs><linearGradient id="au-xagusd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9d3e0"/><stop offset="1" stop-color="#76849a"/></linearGradient></defs><path d="M9 30h14l4 12H5zM25 30h14l4 12H21z" fill="url(#au-xagusd)" stroke="#101827" stroke-width="1.5"/><path d="M17 17h14l4 12H13z" fill="url(#au-xagusd)" stroke="#101827" stroke-width="1.5"/><path d="M4 15l9-6 8 4L41 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 3l9-1-3 8z" fill="#2fc4a5"/></svg><div><b>SILVER</b><span>XAGUSD</span></div><i>↗</i></a></div></section>
+  <section class="panel wide"><h2>STOCKS <small>9 live screeners</small></h2><div class="markets"><a class="market" style="--c:#9BD63A" href="screeners/nvda-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#9BD63A"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">NVDA</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>NVIDIA</b><span>NVDA</span></div><i>↗</i></a>
+<a class="market" style="--c:#E3E8EF" href="screeners/tsla-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#E3E8EF"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">TSLA</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>TESLA</b><span>TSLA</span></div><i>↗</i></a>
+<a class="market" style="--c:#C0C9D6" href="screeners/pltr-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#C0C9D6"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">PLTR</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>PALANTIR</b><span>PLTR</span></div><i>↗</i></a>
+<a class="market" style="--c:#FFA45C" href="screeners/amd-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#FFA45C"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="0" fill="#101827">AMD</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>AMD</b><span>AMD</span></div><i>↗</i></a>
+<a class="market" style="--c:#B8E986" href="screeners/hood-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#B8E986"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">HOOD</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>HOOD</b><span>HOOD</span></div><i>↗</i></a>
+<a class="market" style="--c:#E0B3FF" href="screeners/avgo-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#E0B3FF"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">AVGO</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>BROADCOM</b><span>AVGO</span></div><i>↗</i></a>
+<a class="market" style="--c:#7EC8F5" href="screeners/mu-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#7EC8F5"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="14" letter-spacing="0" fill="#101827">MU</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>MICRON</b><span>MU</span></div><i>↗</i></a>
+<a class="market" style="--c:#D5C4F7" href="screeners/rklb-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#D5C4F7"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">RKLB</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>ROCKET LAB</b><span>RKLB</span></div><i>↗</i></a>
+<a class="market" style="--c:#FFB366" href="screeners/mstr-dashboard.html" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><rect x="3" y="14" width="42" height="29" rx="6" fill="#FFB366"/><text x="24" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="12" letter-spacing="0" fill="#101827">MSTR</text><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#101827" stroke-width="6"/><path d="M4 13l10-6 8 4L40 4" fill="none" stroke="#2fc4a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 2l10-1-4 8z" fill="#2fc4a5"/></svg><div><b>STRATEGY</b><span>MSTR</span></div><i>↗</i></a></div></section>
+
+  <section class="panel wide"><h2>HOW TO READ A SCREENER</h2><div class="body">
+    <ul>
+      <li><b>UP or DOWN</b> is the direction most indicators point to: MACD, RSI, RSI MA, EMA 20/50 and EMA 200 on several timeframes.</li>
+      <li><b>STRONG, MODERATE or WEAK</b> tells how many indicators agree. It is not a probability or a promise of profit.</li>
+      <li><b>Charts:</b> 1 min, 5 min, 15 or 30 min, and 1 or 4 hours. FULLSCREEN shows only the four charts.</li>
+      <li><b>Market hours and Fear &amp; Greed</b> are information only and do not affect the trend.</li>
+    </ul>
+    <p style="margin:0">Prices come from Binance, which may be blocked in some countries.</p>
+  </div></section>
+
+  <section class="panel" id="sts"><h2>STS v2 <small>Recommended TradingView indicator</small></h2><div class="body">
+    <p><b>Scalping Trend &amp; Sessions</b> shows signals, trend and market hours on your own TradingView chart.</p>
+    <ul>
+      <li><b>BUY / SELL</b> when the ATR line and the KER trend agree, only after the candle has closed</li>
+      <li><b>Small triangle:</b> an early turn, by default only in the direction of the trend</li>
+      <li><b>Trend background:</b> green up, red down</li>
+      <li><b>Market lines:</b> Tokyo, London, New York FX and US stocks, with holidays until the end of 2027</li>
+      <li><b>Alerts</b> with symbol, timeframe and price</li>
+    </ul>
+    <div class="links"><a class="btn on" href="https://github.com/Finland93/GemHunter/blob/main/sts.pine" target="_blank" rel="noopener noreferrer">STS SOURCE CODE ↗</a></div>
+  </div></section>
+
+  <section class="panel" id="install"><h2>INSTALL STS</h2><div class="body">
+    <ol>
+      <li>Open the STS source code on GitHub and copy all of it.</li>
+      <li>Open a chart in TradingView.</li>
+      <li>Open the Pine Editor.</li>
+      <li>Paste the code and click <b>Add to chart</b>.</li>
+      <li>Save the indicator to your account.</li>
+    </ol>
+    <div class="links"><a class="btn" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener noreferrer">OPEN TRADINGVIEW ↗</a></div>
+  </div></section>
+
+  <section class="panel" id="legacy"><h2>GEMHUNTER v4 <small>Older indicator</small></h2><div class="body">
+    <p>Shows the trend and the price areas where the market has turned before.</p>
+    <dl class="key">
+      <dt><i class="line" style="background:#009688"></i>Teal line</dt><dd>EMA 50, the average price of about the last 50 candles.</dd>
+      <dt><i class="line" style="background:#ff9800"></i>Orange line</dt><dd>EMA 200, the slower average and the bigger direction.</dd>
+      <dt><i class="" style="background:linear-gradient(90deg,#2e7d32 33%,#b03038 33% 66%,#6b7688 66%)"></i>Background</dt><dd>Green = trend up, red = trend down, gray = no clear trend.</dd>
+      <dt><i class="dot" style="background:#4caf50"></i>Bull / Bear</dt><dd>The trend turned up or down at this candle.</dd>
+      <dt><i class="" style="background:linear-gradient(90deg,#4caf50 50%,#f23645 50%)"></i>Boxes</dt><dd>Support (green, below the price) and resistance (red, above the price).</dd>
+      <dt><i></i>1x, 2x, 8x</dt><dd>How many times the price has turned in that box.</dd>
+      <dt><i></i>Higher TF</dt><dd>Trend on a higher timeframe, 4 hours by default.</dd>
+      <dt><i></i>ADX strength</dt><dd>Strength of the trend, not its direction. Green = strong enough.</dd>
+      <dt><i></i>Bars</dt><dd>Candles. On a 1 min chart 50 bars = 50 minutes.</dd>
+      <dt><i></i>Avg uptrend / downtrend</dt><dd>Average length of past trends. Not a forecast.</dd>
+    </dl>
+    <div class="links"><a class="btn" href="https://github.com/Finland93/GemHunter/blob/main/GemHunter/gemhunter.pine" target="_blank" rel="noopener noreferrer">GEMHUNTER SOURCE CODE ↗</a></div>
+  </div></section>
+
+  <section class="panel"><h2>MACD+ <small>Older companion for GemHunter</small></h2><div class="body">
+    <p>Shows whether the price is gaining or losing speed. Opens under the price chart.</p>
+    <dl class="key">
+      <dt><i class="line" style="background:#9c27b0"></i>Purple line</dt><dd>MACD, the difference between a fast and a slow average of the price.</dd>
+      <dt><i class="line" style="background:#2962ff"></i>Blue line</dt><dd>Signal line, a slower copy of the purple line.</dd>
+      <dt><i class="line" style="background:#8c9bb1"></i>Dashed line</dt><dd>Zero. Above it the fast average is above the slow one.</dd>
+      <dt><i class="dot" style="background:#4caf50"></i>Green dot</dt><dd>Purple crossed above blue: momentum turned up.</dd>
+      <dt><i class="dot" style="background:#f23645"></i>Red dot</dt><dd>Purple crossed below blue: momentum turned down.</dd>
+      <dt><i class="" style="background:linear-gradient(90deg,#26a69a 50%,#ef5350 50%)"></i>Columns</dt><dd>Distance between the lines. Bright = growing, faded = shrinking.</dd>
+      <dt><i></i>DIV</dt><dd>Price made a new high or low but the MACD did not. Off by default.</dd>
+      <dt><i></i>Neutral</dt><dd>The lines and the zero line do not agree on a direction.</dd>
+    </dl>
+    <p>Crosses are common when the price moves sideways, so do not use a dot alone.</p>
+    <div class="links"><a class="btn" href="https://github.com/Finland93/GemHunter/blob/main/GemHunter/MACD-integration.pine" target="_blank" rel="noopener noreferrer">MACD+ SOURCE CODE ↗</a></div>
+  </div></section>
 </main>
-
+<footer><span>STS Trading Tools by Finland93</span><span>Educational tools only. Not financial advice. Trading involves risk.</span></footer>
 </body>
 </html>
